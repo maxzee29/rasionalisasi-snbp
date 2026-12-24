@@ -2062,7 +2062,7 @@ function renderCompare() {
   if (sig === cmpSig) return;
   cmpSig = sig;
   if (!pins.length) {
-    $("cmpBody").innerHTML = '<div class="empty-state"><strong>Belum ada prodi disematkan</strong><span>Pilih kampus lalu prodi di atas, atau sematkan dari Hasil Analisis di Home.</span><button type="button" class="btn btn-primary" data-pick-target>Pilih Target PTN</button></div>';
+    $("cmpBody").innerHTML = '<div class="empty-state"><strong>Belum ada prodi disematkan</strong><span>Pilih kampus lalu prodi di atas, atau sematkan dari Hasil Analisis di Beranda.</span><button type="button" class="btn btn-primary" data-pick-target>Pilih Target PTN</button></div>';
     return;
   }
   const row = (label, cell) => `<div class="cmp-label">${label}</div>` + pins.map((p, i) => `<div class="cmp-cell">${cell(p, i)}</div>`).join("");

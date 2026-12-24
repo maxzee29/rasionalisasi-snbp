@@ -1522,13 +1522,10 @@ body:has(#tab-home.active) .flow-hero{display:block}
 
 @media (max-width:380px){.container{padding:0 12px}.top-header .icon-btn{width:32px}.flow-next .btn{padding:8px 14px}}
 
-/* laptop: navigasi pindah ke header, beranda dua kolom */
+/* laptop: beranda dua kolom */
 @media screen and (min-width:1024px){
-  body{padding-bottom:40px}
   .container{max-width:1152px;padding:0 24px}
   .top-header{min-height:64px}
-  .bottom-nav{top:9px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);display:flex;gap:2px;padding:0;margin:0;max-width:none;border:0;box-shadow:none;background:transparent;backdrop-filter:none}
-  .nav-item{flex-direction:row;gap:6px;min-height:44px;padding:6px 14px;font-size:.8rem}
   .flow{max-width:760px;margin:0 auto 28px}
   .flow-next{max-width:760px;margin:12px auto 0}
   #tab-home.active{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
@@ -1538,3 +1535,35 @@ body:has(#tab-home.active) .flow-hero{display:block}
 }
 @media print{.flow,.flow-next{display:none!important}.home-side,.home-main{display:block}}
 :root[data-theme="dark"] .top-header .icon-btn:not(#profileBtn){color:var(--text-muted)}
+
+/* ===== v21: tampilan situs web (navigasi di header, footer) ===== */
+body{padding-bottom:0}
+.top-header{gap:16px}
+.top-header .bottom-nav{position:static;transform:none;display:flex;gap:4px;margin:0;padding:0;max-width:none;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+.top-header .nav-item{flex-direction:row;gap:8px;min-height:40px;padding:8px 12px;border-radius:8px;font-size:.84rem;background:none}
+.top-header .nav-item .icon{display:none}
+.top-header .nav-item:hover{color:var(--text);background:var(--bg-input)}
+.top-header .nav-item.active{color:var(--text);background:var(--primary-soft)}
+.top-header .menu-btn{display:none}
+.crumb{font-size:.74rem;font-weight:600;color:var(--text-muted);margin-bottom:14px;text-align:center}
+.crumb span{margin-left:4px}
+.site-footer{margin-top:40px;padding:28px 0 32px;border-top:1px solid var(--border);font-size:.8rem;color:var(--text-muted)}
+.foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.foot-cols strong{display:block;color:var(--text);margin-bottom:8px}
+.foot-cols a{color:var(--text);font-weight:700}
+.site-footer .quick-bar,.site-footer .quick-bar.tucked{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0;margin:0;background:none!important;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;opacity:1;visibility:visible;transform:none}
+.site-footer .quick-bar button{display:flex;min-height:34px;padding:0;border:0;background:none;color:var(--text-muted);font:600 .8rem var(--font-sans);cursor:pointer}
+.site-footer .quick-bar button:hover{color:var(--text);text-decoration:underline}
+.site-footer .quick-bar .icon{display:none}
+.toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+.rw-next{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+
+/* di bawah 1024px: menu ☰ */
+@media screen and (max-width:1023px){
+  .top-header .menu-btn{display:inline-flex}
+  .top-header .bottom-nav{display:none;position:absolute;top:100%;bottom:auto;left:-8px;right:-8px;flex-direction:column;align-items:stretch;gap:2px;padding:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:0 0 12px 12px;box-shadow:0 16px 28px -18px rgba(15,23,42,.45)}
+  .top-header.menu-open .bottom-nav{display:flex}
+  .top-header .nav-item{justify-content:flex-start;min-height:46px;font-size:.92rem}
+}
+@media (max-width:640px){.foot-cols{grid-template-columns:1fr}}
+@media (max-width:420px){.top-header{gap:8px}.header-right{gap:2px}.top-header .icon-btn{width:32px}}

@@ -208,3 +208,18 @@ addEventListener("DOMContentLoaded", () => {
   ["click", "input", "change", "close"].forEach(t => document.addEventListener(t, later, true));
   sync();
 });
+
+/* ---------- Menu header (layar kecil) & breadcrumb ---------- */
+addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector(".top-header"), btn = document.getElementById("menuBtn");
+  if (!btn) return;
+  const set = open => { header.classList.toggle("menu-open", open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", () => set(!header.classList.contains("menu-open")));
+  document.addEventListener("click", e => { if (!e.target.closest("#menuBtn")) set(false); }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && header.classList.contains("menu-open")) { set(false); btn.focus(); } });
+  const crumb = () => {
+    const tab = document.querySelector(".bottom-nav .active");
+    document.getElementById("crumbNow").textContent = !tab || tab.dataset.tab === "home" ? "Rasionalisasi SNBP" : tab.textContent.trim();
+  };
+  new MutationObserver(crumb).observe(document.getElementById("siteNav"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+});
