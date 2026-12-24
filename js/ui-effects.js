@@ -165,3 +165,46 @@ class UISelect extends HTMLElement {
   }
 }
 customElements.define("ui-select", UISelect);
+
+/* ---------- Alur langkah (stepper + tombol lanjut) ----------
+   Hanya membaca keadaan yang sudah ditampilkan app.js; tidak mengubah data. */
+addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+  const stepper = $("stepper");
+  if (!stepper) return;
+  const goTab = tab => document.querySelector(`.bottom-nav [data-tab="${tab}"]`).click();
+  const reveal = el => setTimeout(() => el.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" }), 80);
+  const STEPS = {
+    profil: { title: "Lengkapi data diri", done: () => { const p = window.snbpProfile.get(); return !!(p.name && p.school); },
+      go: () => { $("profileBtn").click(); /* app.js menutup <details> ini tiap dialog dibuka, jadi buka sesudahnya */
+        setTimeout(() => { const d = document.querySelector("#profileDlg details"); d.open = true; d.scrollIntoView({ block: "start" }); }, 30); } },
+    rapor: { title: "Isi nilai rapor Sem 1–5", done: () => $("demoBadge").hidden, go: () => goTab("tabel") },
+    prodi: { title: "Pilih prodi tujuan", done: () => $("targetEmpty").hidden,
+      go: () => { goTab("home"); const d = document.querySelector("#tab-home details.fold"); d.open = true; reveal(d.closest(".card")); } },
+    tka: { title: "Lengkapi 5 nilai TKA", done: () => $("tkaStatus").textContent.startsWith("5/"),
+      go: () => { goTab("tabel"); if ($("raporMainContent").hidden) $("raporPickTka").click(); reveal($("tkaCard")); } },
+    hasil: { title: "Lihat ringkasan hasilmu", done: () => false, go: () => goTab("bk") }
+  };
+  const keys = Object.keys(STEPS);
+  let next = keys[0];
+  function sync() {
+    const done = keys.map(k => STEPS[k].done());
+    const i = done.indexOf(false);
+    next = keys[i];
+    stepper.querySelectorAll("button").forEach((b, n) => {
+      b.classList.toggle("done", done[n]);
+      b.classList.toggle("current", n === i);
+      if (n === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      b.setAttribute("aria-label", `Langkah ${n + 1}: ${b.lastChild.textContent}${done[n] ? " (selesai)" : ""}`);
+    });
+    $("flowCount").textContent = `Langkah ${i + 1} dari ${keys.length}`;
+    $("flowTitle").textContent = STEPS[next].title;
+    $("flowNext").hidden = next === "hasil" && $("tab-bk").classList.contains("active");
+  }
+  stepper.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if (b) STEPS[b.dataset.step].go(); });
+  $("flowBtn").addEventListener("click", () => STEPS[next].go());
+  let timer;
+  const later = () => { clearTimeout(timer); timer = setTimeout(sync, 60); };
+  ["click", "input", "change", "close"].forEach(t => document.addEventListener(t, later, true));
+  sync();
+});

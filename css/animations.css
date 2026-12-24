@@ -21,11 +21,6 @@
 .btn:active:not(:disabled),.chip:active{transform:scale(.97)}
 .quick-bar{transition:opacity .2s ease,transform .2s ease,visibility .2s}
 
-/* Kilau halus pada kaca */
-@keyframes sheen{0%,70%{background-position:180% 0}100%{background-position:-80% 0}}
-.rapor-slide,.hero-card{position:relative}
-.rapor-slide::after,.hero-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%) no-repeat;background-size:250% 100%;background-position:180% 0;animation:sheen 7s ease-in-out infinite}
-
 /* Skeleton / shimmer singkat saat memfilter prodi atau memproses CSV */
 @keyframes shimmer{from{background-position:150% 0}to{background-position:-50% 0}}
 .skeleton-shimmer{position:relative}

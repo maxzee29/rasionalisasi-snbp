@@ -16,7 +16,7 @@ Dashboard untuk memperkirakan posisi dan peluang SNBP dari nilai rapor Semester 
 - Perbandingan side-by-side hingga 3 prodi
 - Riwayat skenario pilihan prodi (simpan & muat ulang)
 - Simpan ringkasan sebagai gambar PNG, cetak/PDF, cadangan & pulihkan data (JSON)
-- Tema terang/gelap, warna aksen, liquid glass, dropdown kustom, pintasan melayang di HP
+- Tema terang/gelap, warna aksen, alur langkah, dropdown kustom, pintasan melayang di HP
 - Menghormati `prefers-reduced-motion`
 
 ## Struktur
@@ -25,7 +25,7 @@ Dashboard untuk memperkirakan posisi dan peluang SNBP dari nilai rapor Semester 
 ├── index.html
 ├── css/
 │   ├── base.css          # variabel, tema, tipografi, reset
-│   ├── components.css    # kartu, tombol, dropdown, tabel, liquid glass, intro, floating bar
+│   ├── components.css    # kartu, tombol, dropdown, tabel, stepper, intro, floating bar
 │   └── animations.css    # keyframes, transisi, progress bar, shimmer, reduced-motion
 ├── js/
 │   ├── data-ptn.js       # data PTN/prodi, rincian TPB, path logo

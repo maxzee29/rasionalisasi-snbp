@@ -82,7 +82,6 @@ body{font-variant-numeric:tabular-nums}
 /* ===== Tema flat mobile ===== */
 :root,:root[data-theme="light"]{--bg:#f5f7fa;--bg-card:#fff;--bg-input:#f6f8fa;--border:#e8edf2;--text:#1e293b;--text-muted:#64748b;--shadow:none;--shadow-sm:none;--nav-bg:#fff;--support-sticky-bg:#f6f8fa!important;--k-bg:#fff8e6;--k:#f59e0b;--p-bg:#e8f4ff;--p:#0b74de;--l-bg:#e6f7ee;--l:#10b981;--l-text:#047857}
 :root[data-theme="dark"]{--bg:#0f1115;--bg-card:#181b20;--bg-input:#20242b;--border:#2a2f37;--text:#eef1f5;--text-muted:#9aa4b2;--nav-bg:#181b20;--support-sticky-bg:#20242b!important;--k-bg:#2b2414;--p-bg:#132536;--p:#60a5fa;--l-bg:#12291f;--l-text:#6ee7b7}
-/* ===== LAYER: LIQUID GLASS (hapus blok ini untuk kembali ke tampilan lama) ===== */
-:root{--lg-bg:#f3f8f4;--lg-glass:rgba(255,255,255,.72);--lg-soft:rgba(255,255,255,.55);--lg-edge:rgba(255,255,255,.45);--lg-shine:rgba(255,255,255,.5);--lg-line:rgba(20,60,30,.10);--lg-a1:14%;--lg-a2:12%}
-:root[data-theme="dark"]{--lg-bg:#08100b;--lg-glass:rgba(21,33,24,.72);--lg-soft:rgba(33,50,37,.5);--lg-edge:rgba(255,255,255,.10);--lg-shine:rgba(255,255,255,.08);--lg-line:rgba(255,255,255,.07);--lg-a1:19%;--lg-a2:14%}
-:root:not([data-theme="dark"]),:root[data-theme="dark"]{--bg:var(--lg-bg)}
+/* ===== v20: permukaan solid, kontras tinggi ===== */
+:root,:root[data-theme="light"]{--bg:#f4f6f8;--bg-card:#fff;--bg-input:#f5f7f9;--border:#dde3ea;--text:#0f172a;--text-muted:#526075;--lg-soft:#f5f7f9;--lg-glass:#fff;--lg-edge:#dde3ea;--lg-line:transparent;--lg-shine:transparent}
+:root[data-theme="dark"]{--bg:#0e1116;--bg-card:#171b22;--bg-input:#1e232c;--border:#2c333e;--text:#f1f5f9;--text-muted:#a3aebe;--lg-soft:#1e232c;--lg-glass:#171b22;--lg-edge:#2c333e;--lg-line:transparent;--lg-shine:transparent}

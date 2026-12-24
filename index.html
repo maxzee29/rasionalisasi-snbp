@@ -57,8 +57,27 @@
     </div>
   </header>
 
+  <!-- Hero & alur langkah -->
+  <div class="flow no-print">
+    <div class="flow-hero">
+      <span class="flow-badge">Simulasi gratis &middot; Tanpa login &middot; Data tersimpan di perangkatmu</span>
+      <h2>Rasionalisasi SNBP 2027</h2>
+      <p>Masukkan nilai rapor, pilih prodi, dan lengkapi TKA untuk melihat simulasi posisi serta peluangmu.</p>
+    </div>
+    <nav aria-label="Langkah pengisian">
+      <ol class="stepper" id="stepper">
+        <li><button type="button" data-step="profil"><i>1</i><span>Profil</span></button></li>
+        <li><button type="button" data-step="rapor"><i>2</i><span>Rapor</span></button></li>
+        <li><button type="button" data-step="prodi"><i>3</i><span>Prodi</span></button></li>
+        <li><button type="button" data-step="tka"><i>4</i><span>TKA</span></button></li>
+        <li><button type="button" data-step="hasil"><i>5</i><span>Hasil</span></button></li>
+      </ol>
+    </nav>
+  </div>
+
   <!-- TAB 1: HOME (ACADEMIC BENTO + SPARKLINE) -->
   <section id="tab-home" class="tab-panel active">
+    <div class="home-side">
     <details class="card acc" open><summary>Detail Profil</summary>
       <div class="kv"><span>Sekolah</span><b data-src="heroSchool"></b></div>
       <div class="kv"><span>Pilihan 1</span><b data-src="heroPillName0"></b></div>
@@ -142,6 +161,8 @@
       </div>
     </div>
 
+    </div>
+    <div class="home-main">
     <!-- Fitur Baru: Hasil Rasionalisasi Prodi 1 / Prodi 2 -->
     <div class="card">
       <div class="card-head" style="margin-bottom:4px;">
@@ -269,6 +290,15 @@
       <summary>Catatan pribadi &mdash; Beranda</summary>
       <textarea data-note="home" placeholder="Catatan bebas untuk strategi SNBP..." aria-label="Catatan Beranda"></textarea>
     </details>
+
+    <div class="card faq no-print">
+      <div class="card-title">Pertanyaan umum</div>
+        <details><summary>Apakah hasilnya prediksi resmi?</summary><p>Bukan. Semua angka peluang adalah simulasi sederhana, bukan prediksi resmi SNPMB. Angka simulasi dibatasi pada rentang 18–92%.</p></details>
+        <details><summary>Di mana data saya disimpan?</summary><p>Hanya di browser perangkat ini. Buat cadangan lewat tab Ringkasan sebelum membersihkan data browser.</p></details>
+        <details><summary>Bagaimana membaca rasio keketatan?</summary><p>Makin tinggi angkanya, makin banyak pesaing per kursi. 15 ke atas sangat ketat, 8 ke atas ketat, 4 ke atas sedang, di bawahnya longgar.</p></details>
+        <details><summary>Dari mana data daya tampung dan peminat?</summary><p>Sebagian berupa referensi atau perkiraan. Cek selalu di snpmb.id dan laman resmi kampus, lalu koreksi lewat Pengaturan Lanjutan bila perlu.</p></details>
+    </div>
+    </div>
   </section>
 
   <!-- TAB 2: GRAFIK -->
@@ -601,6 +631,11 @@
       </div>
     </div>
   </section>
+
+  <div class="flow-next no-print" id="flowNext">
+    <div><small id="flowCount"></small><strong id="flowTitle"></strong></div>
+    <button type="button" class="btn btn-primary" id="flowBtn">Lanjut</button>
+  </div>
 </div>
 
 <!-- Flat Bottom Navigation with Labels -->
