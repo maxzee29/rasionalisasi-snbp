@@ -209,17 +209,25 @@ addEventListener("DOMContentLoaded", () => {
   sync();
 });
 
-/* ---------- Menu header (layar kecil) & breadcrumb ---------- */
+/* ---------- Menu header & breadcrumb ---------- */
 addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector(".top-header"), btn = document.getElementById("menuBtn");
   if (!btn) return;
+  const $ = id => document.getElementById(id);
   const set = open => { header.classList.toggle("menu-open", open); btn.setAttribute("aria-expanded", String(open)); };
+  const goHome = () => document.querySelector('.bottom-nav [data-tab="home"]').click();
   btn.addEventListener("click", () => set(!header.classList.contains("menu-open")));
-  document.addEventListener("click", e => { if (!e.target.closest("#menuBtn")) set(false); }, true);
+  // tema dan warna membiarkan menu tetap terbuka; pindah halaman menutupnya
+  document.addEventListener("click", e => {
+    if (e.target.closest("#menuBtn")) return;
+    if (!e.target.closest("#siteMenu") || e.target.closest(".nav-item, #profileBtn, #printBtn")) set(false);
+  }, true);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && header.classList.contains("menu-open")) { set(false); btn.focus(); } });
+  $("brandLink").addEventListener("click", e => { e.preventDefault(); goHome(); });
+  $("crumbHome").addEventListener("click", goHome);
   const crumb = () => {
     const tab = document.querySelector(".bottom-nav .active");
-    document.getElementById("crumbNow").textContent = !tab || tab.dataset.tab === "home" ? "Rasionalisasi SNBP" : tab.textContent.trim();
+    $("crumbNow").textContent = !tab || tab.dataset.tab === "home" ? "Rasionalisasi SNBP" : tab.textContent.trim();
   };
-  new MutationObserver(crumb).observe(document.getElementById("siteNav"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(crumb).observe($("siteNav"), { subtree: true, attributes: true, attributeFilter: ["class"] });
 });

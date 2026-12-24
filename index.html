@@ -2,7 +2,7 @@
 <html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#19361c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f9fafb"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" id="mf" href="data:application/manifest+json,%7B%22name%22%3A%20%22Dashboard%20SNBP%22%2C%20%22short_name%22%3A%20%22SNBP%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%2319361c%22%2C%20%22theme_color%22%3A%20%22%2319361c%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzE5MzYxYyIvPjxwYXRoIGQ9Ik0xMDAgMzUwbDkwLTEwMCA3MCA2MCAxNTAtMTcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNDAiLz48L3N2Zz4%3D%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzE5MzYxYyIvPjxwYXRoIGQ9Ik0xMDAgMzUwbDkwLTEwMCA3MCA2MCAxNTAtMTcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNDAiLz48L3N2Zz4=">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Dashboard Rasionalisasi SNBP</title>
@@ -21,9 +21,11 @@
   <!-- Header -->
   <header class="top-header">
     <div class="greeting">
-      <h1>Rasionalisasi SNBP</h1>
-      <p id="headerSchool">Lengkapi profilmu</p>
+      <h1><a class="brand" id="brandLink" href="./">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12"/><path d="M9 27l8-9 6 5 9-11"/></svg>
+        <span>Rasionalisasi SNBP</span></a></h1>
     </div>
+    <div class="site-menu" id="siteMenu">
     <nav class="bottom-nav no-print" id="siteNav" aria-label="Navigasi Utama">
       <button class="nav-item active" data-tab="home">
         <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -60,12 +62,12 @@
         <label class="accent-custom-row" for="accentColorInput">
           <span>Warna Kustom</span>
           <span class="accent-custom-ctrl">
-            <span class="accent-hex-label" id="accentHexLabel">#2D5A2E</span>
-            <input type="color" id="accentColorInput" value="#2d5a2e" aria-label="Pilih warna aksen kustom">
+            <span class="accent-hex-label" id="accentHexLabel">#E11D74</span>
+            <input type="color" id="accentColorInput" value="#e11d74" aria-label="Pilih warna aksen kustom">
           </span>
         </label>
         <div class="accent-pop-foot">
-          <span class="accent-active-name" id="accentActiveName">Forest Green</span>
+          <span class="accent-active-name" id="accentActiveName">Pink</span>
           <button type="button" class="btn" id="accentResetBtn">Reset</button>
         </div>
       </div>
@@ -76,15 +78,18 @@
         <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
       </button>
       <button class="icon-btn" id="profileBtn" type="button" title="Profil" aria-label="Buka profil" aria-haspopup="dialog"></button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+      <p id="headerSchool">Lengkapi profilmu</p>
+    </div>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="siteMenu">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-    </div>
   </header>
+
+  <nav class="crumb no-print" aria-label="Breadcrumb"><button type="button" id="crumbHome">Beranda</button><span aria-hidden="true">/</span><span id="crumbNow">Rasionalisasi SNBP</span></nav>
 
   <!-- Hero & alur langkah -->
   <div class="flow no-print">
-    <p class="crumb">Beranda <span aria-hidden="true">/</span> <span id="crumbNow">Rasionalisasi SNBP</span></p>
     <div class="flow-hero">
       <span class="flow-badge">Simulasi gratis &middot; Tanpa login &middot; Data tersimpan di perangkatmu</span>
       <h2>Rasionalisasi SNBP 2027</h2>
@@ -733,7 +738,7 @@
   <div class="ob-in">
     <header class="ob-head">
       <div class="ob-top">
-        <div class="ob-brand"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5e31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg></i>Rasionalisasi SNBP</div>
+        <div class="ob-brand"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e11d74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg></i>Rasionalisasi SNBP</div>
         <button type="button" class="btn" id="obTheme" aria-label="Ganti tema terang atau gelap" title="Terang / Gelap">◐</button>
       </div>
       <div class="ob-hero"><h2 id="obTitle" tabindex="-1"></h2><p id="obLead"></p></div>

@@ -107,8 +107,9 @@ const fmtOr = v => v > 0 ? fmt(v) : "–";
 
 // Accent Theme Color Picker
 const ACCENT_STORAGE_KEY = "snbp_accent_v1";
-const DEFAULT_ACCENT = "#2d5a2e";
+const DEFAULT_ACCENT = "#e11d74";
 const ACCENT_PRESETS = [
+  { name: "Pink", hex: "#e11d74" },
   { name: "Deep Slate Blue", hex: "#1e40af" },
   { name: "Forest Green", hex: "#2d5a2e" },
   { name: "Deep Teal", hex: "#0f766e" },
@@ -187,7 +188,7 @@ function computeAccentPalette(hex, isDark) {
   let primary, dark, light, muted, softRgb, softA, hero1, hero2, rasio1, rasio2, primaryFg, stickyBg, spark, sparkDot;
 
   if (!isDark) {
-    if (base === DEFAULT_ACCENT) {
+    if (base === "#2d5a2e") {
       primary = "#2d5a2e"; dark = "#1d3f1e"; light = "#437c45"; muted = "#84b086";
       softRgb = [45, 90, 46]; softA = 0.11;
       hero1 = "#2f5e31"; hero2 = "#1c3d1e";
@@ -210,7 +211,7 @@ function computeAccentPalette(hex, isDark) {
     primaryFg = contrastRatio("#ffffff", primary) >= contrastRatio("#112214", primary) ? "#ffffff" : "#112214";
     stickyBg = blendHex(rgbToHex(...softRgb), "#ffffff", softA);
   } else {
-    if (base === DEFAULT_ACCENT) {
+    if (base === "#2d5a2e") {
       primary = "#3f8241"; dark = "#1e4220"; light = "#5ea860"; muted = "#4b754d";
       softRgb = [94, 168, 96]; softA = 0.16;
       hero1 = "#2b542c"; hero2 = "#162e17";
