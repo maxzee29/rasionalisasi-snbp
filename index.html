@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#19361c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" id="mf" href="data:application/manifest+json,%7B%22name%22%3A%20%22Dashboard%20SNBP%22%2C%20%22short_name%22%3A%20%22SNBP%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%2319361c%22%2C%20%22theme_color%22%3A%20%22%2319361c%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzE5MzYxYyIvPjxwYXRoIGQ9Ik0xMDAgMzUwbDkwLTEwMCA3MCA2MCAxNTAtMTcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNDAiLz48L3N2Zz4%3D%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzE5MzYxYyIvPjxwYXRoIGQ9Ik0xMDAgMzUwbDkwLTEwMCA3MCA2MCAxNTAtMTcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNDAiLz48L3N2Zz4=">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dashboard Rasionalisasi SNBP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header class="top-header">
+    <div class="greeting">
+      <h1>Rasionalisasi SNBP</h1>
+      <p id="headerSchool">Lengkapi profilmu</p>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn accent-btn" id="accentBtn" type="button" title="Pilih Warna Aksen" aria-label="Pilih warna aksen" aria-expanded="false" aria-controls="accentPopover">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        <span class="accent-btn-dot" aria-hidden="true"></span>
+      </button>
+      <div class="accent-popover no-print" id="accentPopover" role="dialog" aria-label="Pilih warna aksen tema" hidden>
+        <div class="accent-pop-head">
+          <strong>Warna Aksen</strong>
+          <button type="button" class="accent-pop-close" id="accentCloseBtn" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="accent-presets" id="accentPresets" role="group" aria-label="Preset warna aksen"></div>
+        <label class="accent-custom-row" for="accentColorInput">
+          <span>Warna Kustom</span>
+          <span class="accent-custom-ctrl">
+            <span class="accent-hex-label" id="accentHexLabel">#2D5A2E</span>
+            <input type="color" id="accentColorInput" value="#2d5a2e" aria-label="Pilih warna aksen kustom">
+          </span>
+        </label>
+        <div class="accent-pop-foot">
+          <span class="accent-active-name" id="accentActiveName">Forest Green</span>
+          <button type="button" class="btn" id="accentResetBtn">Reset</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" title="Ganti Tema">
+        <svg class="icon" id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="printBtn" title="Cetak / Simpan PDF">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+      <button class="icon-btn" id="profileBtn" type="button" title="Profil" aria-label="Buka profil" aria-haspopup="dialog"></button>
+    </div>
+  </header>
+
+  <!-- TAB 1: HOME (ACADEMIC BENTO + SPARKLINE) -->
+  <section id="tab-home" class="tab-panel active">
+    <details class="card acc" open><summary>Detail Profil</summary>
+      <div class="kv"><span>Sekolah</span><b data-src="heroSchool"></b></div>
+      <div class="kv"><span>Pilihan 1</span><b data-src="heroPillName0"></b></div>
+      <div class="kv"><span>Pilihan 2</span><b data-src="heroPillName1"></b></div>
+      <div class="kv"><span>Posisi Eligible</span><b data-src="bentoEligible"></b></div>
+    </details>
+    <details class="acc" open><summary>Nilai Rata-rata</summary>
+    <!-- Hero Card -->
+    <div class="hero-card">
+      <div class="hero-top">
+        <span class="hero-badge" id="heroSchool">Sekolah belum diisi</span>
+        <span class="hero-badge" id="demoBadge" hidden>Data Contoh</span>
+        <span class="hero-badge">Rapor Sem 1–5</span>
+      </div>
+      <div class="hero-main">
+        <div class="hero-score-wrap">
+          <div class="hero-lbl">Rata-rata Keseluruhan</div>
+          <div class="hero-val" id="heroOverall">–</div>
+          <div class="hero-trend-pill" id="heroTrendPill">–</div>
+        </div>
+        <div class="hero-spark" id="heroSparkline" aria-label="Mini grafik tren semester 1 sampai 5"></div>
+      </div>
+      <div class="hero-targets">
+        <div class="target-pill">
+          <div class="target-pill-inner">
+            <div class="campus-logo-sm" id="heroPillLogo0" data-logo="I"></div>
+            <div style="min-width:0;">
+              <small>Pilihan 1</small>
+              <strong id="heroPillName0">FITB-G &mdash; ITB</strong>
+            </div>
+          </div>
+        </div>
+        <div class="target-pill">
+          <div class="target-pill-inner">
+            <div class="campus-logo-sm" id="heroPillLogo1" data-logo="P"></div>
+            <div style="min-width:0;">
+              <small>Pilihan 2</small>
+              <strong id="heroPillName1">Teknik Sipil &mdash; Polban</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bento Grid 2x2 -->
+    <div class="bento-grid">
+      <div class="bento-card">
+        <span class="bento-label">Semester 5</span>
+        <div class="bento-val" id="bentoSem5">–</div>
+        <span class="bento-meta" id="bentoSem5Diff">–</span>
+      </div>
+      <div class="bento-card">
+        <span class="bento-label">Matematika Lanjut</span>
+        <div class="bento-val" id="bentoMatlan">–</div>
+        <span class="bento-meta" id="bentoSup1Meta">Pendukung Utama</span>
+      </div>
+      <div class="bento-card">
+        <span class="bento-label">Fisika</span>
+        <div class="bento-val" id="bentoFisika">–</div>
+        <span class="bento-meta">Mapel Pendukung</span>
+      </div>
+      <div class="bento-card clickable" id="goStrategiCard" title="Buka Simulasi Peringkat Eligible">
+        <span class="bento-label">Posisi Eligible</span>
+        <div class="bento-val sm" id="bentoEligible">Belum diisi</div>
+        <span class="bento-meta muted">Isi di Strategi &rarr;</span>
+      </div>
+    </div>
+
+    </details>
+
+    <div class="card" id="jadwalCard"></div>
+
+    <!-- Insight Strip -->
+    <div class="insight-card">
+      <div class="insight-icon">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+      </div>
+      <div class="insight-body">
+        <h4 id="trendTitle">Tren nilai rapor</h4>
+        <p id="certInsight">Nilai rapor dan strategi prodi adalah kunci utama.</p>
+      </div>
+    </div>
+
+    <!-- Fitur Baru: Hasil Rasionalisasi Prodi 1 / Prodi 2 -->
+    <div class="card">
+      <div class="card-head" style="margin-bottom:4px;">
+        <span class="card-title">Hasil Analisis</span>
+        
+      </div>
+
+      <div class="sub-acc">Rasionalisasi Peluang SNBP</div>
+      <div class="empty-state compact no-print" id="targetEmpty" hidden><strong>Belum ada target pilihanmu</strong><span>Angka di bawah masih memakai contoh prodi.</span><button type="button" class="btn btn-primary" data-pick-target>Pilih Target PTN</button></div>
+      <div class="rasio-tabs">
+        <button class="rasio-tab active" type="button" data-prodi="0">Prodi 1</button>
+        <button class="rasio-tab" type="button" data-prodi="1">Prodi 2</button>
+      </div>
+
+      <details class="fold no-print">
+        <summary>Ubah prodi &amp; kampus</summary>
+<div class="v12f"><div class="cp-field"><span class="cp-label" id="cpLabel">1. Pilih Kampus</span>
+<button type="button" class="cp-trigger" id="cpTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg">
+  <span class="cp-logo" id="cpTriggerLogo" aria-hidden="true"></span>
+  <span class="cp-text"><strong id="cpTriggerShort"></strong><small id="cpTriggerFull"></small></span>
+  <svg class="icon cp-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+</button>
+<ui-select id="preKampus" hidden aria-label="Kampus" data-options='[["I", "ITB"], ["UI", "UI"], ["UGM", "UGM"], ["ITS", "ITS"], ["IPB", "IPB"], ["UNPAD", "Unpad"], ["UNDIP", "Undip"], ["UNAIR", "Unair"], ["UB", "UB"], ["UNS", "UNS"], ["P", "Polban"], ["POLMAN", "Polman"]]'></ui-select></div>
+<div class="cp-field"><span class="cp-label">2. Cari atau Pilih Jurusan</span><button type="button" class="cp-trigger" id="ppTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg"><span class="cp-logo" aria-hidden="true"></span><span class="cp-text"><strong></strong><small></small></span><svg class="icon cp-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div><input type="search" id="preCari" hidden><ui-select id="preProdi" hidden aria-label="Prodi" data-options='[]'></ui-select></div>
+<div class="sup-info" id="supInfo" aria-live="polite"></div>
+<details class="adv"><summary>Pengaturan Lanjutan / Input Manual</summary>
+<div class="mini-note">Isi bagian ini hanya kalau jurusanmu tidak ada di daftar atau datanya perlu dikoreksi.</div>
+<div class="rasio-edit-grid">
+          <div class="field full"><label for="rasioNameInput">Nama prodi</label><input type="text" id="rasioNameInput" maxlength="60" placeholder="Cth: Teknik Sipil"></div>
+          <div class="field"><label for="rasioUniInput">Kampus</label><input type="text" id="rasioUniInput" maxlength="70" placeholder="Nama kampus"></div>
+          <div class="field"><label for="rasioShortInput">Singkatan</label><input type="text" id="rasioShortInput" maxlength="12" placeholder="Cth: ITB"></div>
+        </div>
+        <div class="v12f"><label class="chk"><input type="checkbox" id="resmiChk"> Data Resmi SNPMB</label>
+<label>Tahun data <input type="number" id="tahunInput" min="2019" max="2035" placeholder="2026"></label>
+<fieldset><legend>Mapel pendukung (1–2)</legend><div id="supList"></div></fieldset></div>
+<div class="btn-row"><button class="btn" type="button" id="rasioResetProdiBtn">Kembalikan default</button></div>
+</details>
+<div class="mini-note">Daya tampung &amp; peminat diisi di bawah. Pakai angka resmi dari SNPMB atau situs kampus.</div>
+</details>
+
+      <details class="pk" open><summary>
+      <div class="rasio-prodi-box">
+        <div class="rasio-prodi-left">
+          <div class="campus-logo-md" id="rasioProdiLogo" data-logo="I"></div>
+          <div class="rasio-prodi-text"><div class="rasio-prodi-name" id="rasioProdiName">FITB (Ganesha)</div>
+            <div class="rasio-prodi-uni" id="rasioProdiUni">Institut Teknologi Bandung</div><span class="badge" id="dataBadge"></span>
+          </div>
+        </div>
+        <span class="badge badge-warn" id="rasioProdiBadge">Ketat / Sedang</span>
+      </div>
+      </summary>
+      <div class="v12f" id="minInfo"></div>
+      <div class="rasio-metrics">
+        <label class="rasio-metric-card editable">
+          <small>Kuota <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></svg></small>
+          <input type="number" id="rasioDtInput" min="1" inputmode="numeric">
+        </label>
+        <label class="rasio-metric-card editable">
+          <small>Peminat <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></svg></small>
+          <input type="number" id="rasioPeminatInput" min="1" inputmode="numeric">
+        </label>
+        <div class="rasio-metric-card">
+          <small>Rasio Keketatan</small>
+          <output id="rasioRatio">–</output>
+          <span id="rasioPersen" style="display:block;font-size:.8rem;font-weight:600;color:var(--text-muted)"></span>
+        </div>
+      </div>
+
+      <div class="rasio-result">
+        <div class="rasio-result-head">
+          <h4>Kemungkinan Lulus (simulasi)</h4>
+          <div class="rasio-score">
+            <span class="rasio-pct-val" id="rasioPctVal">–</span>
+            <span class="rasio-pct-lbl" id="rasioPctLbl"></span>
+          </div>
+          <div class="rasio-bar-wrap" aria-hidden="true">
+            <div class="rasio-bar-fill" id="rasioBarFill"></div>
+            <div class="rasio-bar-marker" id="rasioBarMarker"></div>
+          </div>
+          <div class="rasio-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          <div class="rasio-zones"><span>Rendah</span><span>Sedang</span><span>Tinggi</span></div>
+        </div>
+        <div class="rasio-stats">
+          <div><small>Nilai Rapor</small><b id="rasioRaporRef">–</b></div>
+          <div><small>Skor TKA (IRT)</small><b id="rasioTkaVal">600</b></div>
+          <div><small>Mapel Pendukung</small><b id="rasioSupRef">–</b></div>
+        </div>
+        <div class="tka-src" role="group" aria-label="Sumber skor TKA"><button type="button" id="tkaSrcMine" aria-pressed="false">Nilai TKA saya</button><button type="button" id="tkaSrcMan" aria-pressed="true">Geser manual</button></div>
+          <div class="rasio-slider-row">
+          <label for="rasioTkaRange">Geser TKA</label>
+          <input type="range" id="rasioTkaRange" min="200" max="800" step="5" value="600">
+        </div>
+      </div>
+
+      </details>
+
+      <div class="rasio-info-box">
+        <span id="rasioInfoText">TKA menjadi komponen pendukung penilaian SNBP. Pastikan skor TKA optimal untuk mengimbangi <span class="certN">0</span> sertifikat prestasi. Angka simulasi dibatasi pada rentang 18–92%.</span>
+      </div>
+      <div class="rasio-conclusion">
+        <strong>Kesimpulan:</strong> <span id="rasioConclusionText"></span>
+      </div>
+      <button class="btn btn-primary rasio-btn-rapor" type="button" id="rasioGoRaporBtn">Lihat Nilai Rapor</button>
+      <div class="btn-row"><button class="btn no-print" type="button" id="pinActiveBtn">Sematkan untuk dibandingkan</button></div>
+      <div class="sub-title">Bandingkan Skenario</div>
+      <div class="btn-row" style="margin-bottom:10px;"><button class="btn btn-primary" type="button" id="scnSaveBtn">Simpan skenario saat ini</button>
+      <button class="btn btn-danger" type="button" id="scnClearBtn">Hapus semua</button></div>
+      <div id="scnList"></div>
+    </div>
+
+    <div class="card" id="orderCard">
+      <div class="card-head"><span class="card-title">Strategi Urutan Pilihan</span></div>
+      <div class="card-sub">Pilihan 1 sebaiknya lebih menantang, Pilihan 2 lebih aman.</div>
+      <div id="orderBody"></div>
+    </div>
+
+    <div class="card" id="ketatCard">
+      <div class="card-head"><span class="card-title">Rasio Keketatan</span></div>
+      <div class="card-sub">Makin tinggi angka, makin banyak pesaing per kursi.</div>
+      <div id="ketatBody"></div>
+      <div class="mini-note">Ambang: &ge;15 Sangat Ketat, &ge;8 Ketat, &ge;4 Sedang, di bawahnya Longgar.</div>
+    </div>
+
+    <details class="note-box no-print">
+      <summary>Catatan pribadi &mdash; Beranda</summary>
+      <textarea data-note="home" placeholder="Catatan bebas untuk strategi SNBP..." aria-label="Catatan Beranda"></textarea>
+    </details>
+  </section>
+
+  <!-- TAB 2: GRAFIK -->
+  <section id="tab-grafik" class="tab-panel">
+    <div class="card">
+      <div class="card-title">Tren Rata-rata Rapor (Sem 1–5)</div>
+      <div class="card-sub" id="trendSub">Perubahan per semester</div>
+      <div class="svg-wrap" id="trendChartWrap"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Progres Mapel Pendukung</div>
+      <div class="card-sub">Perbandingan konsistensi Matematika Lanjut, Fisika, &amp; Kimia</div>
+      <div class="chart-legend">
+        <span><i class="legend-dot" style="background:var(--primary);"></i>Matematika Lanjut</span>
+        <span><i class="legend-dot" style="background:#16a34a;"></i>Fisika</span>
+        <span><i class="legend-dot" style="background:#d97706;"></i>Kimia</span>
+      </div>
+      <div class="svg-wrap" id="supportChartWrap"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Peringkat 18 Mata Pelajaran</div>
+      <div class="card-sub">Diurutkan dari rata-rata tertinggi ke terendah</div>
+      <div class="rank-list" id="rankChartWrap"></div>
+    </div>
+  
+    <div class="card" id="analysisCard">
+      <div class="card-title">Analisis Mapel Pendukung</div>
+      <div class="card-sub">Dibanding rata-rata keseluruhan &amp; peringkat dari 18 mapel</div>
+      <div id="analysisBody"></div>
+    </div>
+
+    <div class="card" id="consistCard">
+      <div class="card-head"><span class="card-title">Cek Konsistensi Nilai</span></div>
+      <div class="card-sub">Cari penurunan nilai antar semester yang berurutan.</div>
+      <div class="field" style="max-width:260px; margin-bottom:10px;">
+        <label for="thrSelect">Tandai jika turun minimal</label>
+        <ui-select id="thrSelect" aria-label="Batas penurunan nilai" data-options='[["2", "2 poin"], ["3", "3 poin"], ["5", "5 poin"]]'></ui-select>
+      </div>
+      <div id="consistBody"></div>
+    </div>
+
+    <details class="note-box no-print">
+      <summary>Catatan pribadi &mdash; Grafik</summary>
+      <textarea data-note="grafik" placeholder="Catatan tentang tren nilai..." aria-label="Catatan Grafik"></textarea>
+    </details>  </section>
+
+  <!-- TAB 3: RAPOR -->
+  <section id="tab-tabel" class="tab-panel">
+    <div id="raporIntroFlow" class="no-print" hidden>
+      <div class="card intro-card" id="raporSlide1">
+        <div class="intro-art"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="8 17 11 13 13 15 16 11"/></svg></div>
+        <h2 tabindex="-1">Pantau Nilai Rapor Sem 1–5</h2>
+        <p>Masukkan nilai rapor per semester atau impor lewat CSV agar sistem dapat menghitung rata-rata dan peluang SNBP kamu.</p>
+        <button type="button" class="btn btn-primary intro-main" data-intro="next">Mulai Isi Nilai</button>
+        <button type="button" class="intro-link" data-intro="skip">Lihat Tabel Langsung</button>
+        <div class="intro-dots" role="img" aria-label="Slide 1 dari 2"><i class="on"></i><i></i></div>
+      </div>
+      <div class="card intro-card" id="raporSlide2" hidden>
+        <h2 tabindex="-1">Pilih Cara Mengisi Nilai</h2>
+        <p>Gunakan cara tercepat sesuai data yang kamu miliki sekarang.</p>
+        <div class="intro-choices">
+          <button type="button" class="intro-choice" data-intro="edit"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></i><span><strong>Edit Langsung di Tabel</strong><small>Isi atau ubah nilai 18 mapel per semester secara manual.</small></span></button>
+          <button type="button" class="intro-choice" data-intro="csv"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></i><span><strong>Impor CSV / Tempel Excel</strong><small>Pindahkan nilai sekaligus dari spreadsheet.</small></span></button>
+          <button type="button" class="intro-choice" data-intro="tka"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.5 13 7 22l5-3 5 3-1.5-9"/></svg></i><span><strong>Isi Nilai TKA 2026 Dulu</strong><small>Lengkapi 3 mapel wajib &amp; 2 mapel pilihan (skor 200–800).</small></span></button>
+        </div>
+        <button type="button" class="intro-link" data-intro="back">Kembali</button>
+        <div class="intro-dots" role="img" aria-label="Slide 2 dari 2"><i></i><i class="on"></i></div>
+      </div>
+    </div>
+    <div id="raporMainContent">
+    <div class="card" id="tkaCard">
+      <div class="card-head"><span class="card-title">Nilai TKA 2026</span><span class="badge" id="tkaStatus">0/5 terisi</span></div>
+      <div class="card-sub">3 mapel wajib dan 2 mapel pilihan, skor 200–800 (boleh 2 desimal). Predikat Istimewa: 725 ke atas.</div>
+      <div id="tkaRows"></div>
+      <div class="tka-sum" id="tkaSum" role="status"></div>
+      <div class="mini-note">Sesuai Kepmendikdasmen 56/2026. Nilai TKA lengkap diperlukan untuk siswa eligible SNBP 2027.</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Tabel Nilai Rapor</span>
+        <button type="button" class="btn btn-mini no-print" id="introAgainBtn">? Panduan Input</button>
+      </div>
+      <div class="card-sub">Klik <strong>Edit</strong> untuk mengisi atau mengubah nilai rapor. Warna aksen tebal: lebih dari 95. Kuning: di bawah 85. Ketuk bintang di bawah nama mapel untuk memilih 1–2 mapel pendukung prodi aktif.</div>
+      <div class="data-banner no-print" id="dataBanner" hidden><span id="dataBannerText"></span><button type="button" class="btn" id="dataBannerBtn">Isi nilaiku</button></div>
+
+      <div class="table-controls no-print">
+        <button type="button" class="btn" id="csvImp" title="Impor CSV atau tempel dari Excel">Impor CSV</button><button type="button" class="btn" id="csvExp">Ekspor CSV</button>
+<div id="csvPanel" class="v12f" hidden><textarea id="csvText" rows="6" placeholder="Mapel, S1, S2, S3, S4, S5 (tempel dari Excel)"></textarea><label class="csv-file" for="csvFile" id="csvName">Pilih file CSV</label><input type="file" id="csvFile" class="visually-hidden"><button type="button" class="btn btn-primary" id="csvApply">Terapkan</button></div>
+        <input type="text" id="searchInput" placeholder="Cari mapel..." style="flex:1; min-width:130px;">
+        <ui-select id="filterSelect" aria-label="Filter mapel" data-options='[["all", "Semua"], ["support", "Pendukung"], ["above90", "Rata ≥ 90"]]'></ui-select>
+        <button class="btn" type="button" id="toggleEditBtn">
+          <svg class="icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          <span id="editBtnText">Edit</span>
+        </button>
+        <button class="btn btn-danger" type="button" id="resetDataBtn">Reset</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mata Pelajaran</th>
+              <th>S1</th>
+              <th>S2</th>
+              <th>S3</th>
+              <th>S4</th>
+              <th>S5</th>
+              <th>Rata</th>
+            </tr>
+          </thead>
+          <tbody id="raporBody"></tbody>
+          <tfoot>
+            <tr>
+              <td>Rata-rata Semester</td>
+              <td id="footSem1">–</td>
+              <td id="footSem2">–</td>
+              <td id="footSem3">–</td>
+              <td id="footSem4">–</td>
+              <td id="footSem5">–</td>
+              <td id="footOverall">–</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  
+    <details class="note-box no-print">
+      <summary>Catatan pribadi &mdash; Rapor</summary>
+      <textarea data-note="tabel" placeholder="Catatan tentang nilai rapor..." aria-label="Catatan Rapor"></textarea>
+    </details>
+    </div>  </section>
+
+  <!-- TAB 4: STRATEGI -->
+  <section id="tab-strategi" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div class="prodi-head-with-logo"><div class="campus-logo-sm" data-logo="I"></div><span class="card-title">Pilihan 1: FITB Ganesha (ITB)</span></div>
+        <span class="badge badge-warn">Ketat / Sedang</span>
+      </div>
+      <div class="card-sub">Penjurusan dilakukan setelah tahun pertama (TPB)</div>
+      <div class="strat-items">
+      <div class="prodi-item">
+        <div class="prodi-top"><span>Teknik Geologi</span><span class="badge badge-danger">Paling Ketat</span></div>
+        <div class="prodi-desc">Paling banyak diperebutkan di internal FITB (tambang, migas, panas bumi).</div>
+      </div>
+      <div class="prodi-item">
+        <div class="prodi-top"><span>Teknik Geodesi &amp; Geomatika</span><span class="badge badge-warn">Ketat – Sedang</span></div>
+        <div class="prodi-desc">Dekat dengan bidang infrastruktur (pemetaan, survei konstruksi).</div>
+      </div>
+      <div class="prodi-item">
+        <div class="prodi-top"><span>Meteorologi</span><span class="badge badge-green">Lebih Longgar</span></div>
+        <div class="prodi-desc">Fokus pada sains atmosfer, cuaca, dan iklim.</div>
+      </div>
+      <div class="prodi-item">
+        <div class="prodi-top"><span>Oseanografi</span><span class="badge badge-green">Paling Longgar</span></div>
+        <div class="prodi-desc">Fokus pada ilmu kelautan dan dinamika laut.</div>
+      </div>
+      </div>
+      <div class="mini-note strat-note" hidden></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="prodi-head-with-logo"><div class="campus-logo-sm" data-logo="P"></div><span class="card-title">Pilihan 2: Teknik Sipil (Polban)</span></div>
+        <span class="badge badge-green">Pengaman Sedang</span>
+      </div>
+      <div class="card-sub">Opsi vokasi yang linier dengan Matematika Lanjut &amp; Fisika</div>
+      <div class="strat-items">
+      <div class="prodi-item">
+        <div class="prodi-top"><span>D4 Perancangan Jalan &amp; Jembatan</span></div>
+        <div class="prodi-desc">Rekayasa dan perancangan infrastruktur jalan raya serta jembatan.</div>
+      </div>
+      <div class="prodi-item">
+        <div class="prodi-top"><span>D4 Perawatan &amp; Perbaikan Gedung</span></div>
+        <div class="prodi-desc">Persaingan umumnya sedikit lebih longgar dibanding prodi berlabel umum.</div>
+      </div>
+      <div class="prodi-item">
+        <div class="prodi-top"><span>D3 Teknik Konstruksi Gedung / Sipil</span><span class="badge badge-green">Alternatif Aman</span></div>
+        <div class="prodi-desc">Daya tampung vokasi yang kuat dan berorientasi praktik langsung.</div>
+      </div>
+      </div>
+      <div class="mini-note strat-note" hidden></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Simulasi Faktor Risiko</div>
+      <div class="card-sub">Masukkan data internal sekolah untuk evaluasi otomatis</div>
+      <div class="sim-grid">
+        <div class="field">
+          <label for="simRank">Peringkat Eligible</label>
+          <input type="number" id="simRank" min="1" placeholder="Cth: 12">
+        </div>
+        <div class="field">
+          <label for="simTotal">Total Eligible</label>
+          <input type="number" id="simTotal" min="1" placeholder="Cth: 120">
+        </div>
+        <div class="field">
+          <label for="simRivalFitb">Saingan Pilihan 1</label>
+          <input type="number" id="simRivalFitb" min="0" value="0">
+        </div>
+        <div class="field">
+          <label for="simRivalPolban">Saingan Pilihan 2</label>
+          <input type="number" id="simRivalPolban" min="0" value="0">
+        </div>
+      </div>
+      <div class="sim-result" id="simOutput">
+        <strong>Menunggu data peringkat eligible...</strong>
+        <p style="color:var(--text-muted); margin-top:4px;">Isi peringkat dan total siswa eligible di atas untuk melihat evaluasi posisimu.</p>
+      </div>
+    </div>
+  
+    <div class="card" id="whatifCard">
+      <div class="card-head"><span class="card-title">Bagaimana Jika?</span></div>
+      <div class="card-sub">Geser nilai untuk melihat dampaknya pada peluang.</div>
+      <div class="field" style="margin-bottom:10px;"><label for="wiProdi">Prodi</label><ui-select id="wiProdi" aria-label="Prodi simulasi" data-options='[]'></ui-select></div>
+      <div class="range-field"><div class="range-top"><span>Matematika Lanjut</span><output id="wiMatlanOut"></output></div><input type="range" id="wiMatlan" min="50" max="100" step="0.1"></div>
+      <div class="range-field"><div class="range-top"><span>Fisika</span><output id="wiFisikaOut"></output></div><input type="range" id="wiFisika" min="50" max="100" step="0.1"></div>
+      <div class="range-field"><div class="range-top"><span>Rata-rata rapor</span><output id="wiOverallOut"></output></div><input type="range" id="wiOverall" min="50" max="100" step="0.1"></div>
+      <div class="range-field"><div class="range-top"><span>Skor TKA (IRT)</span><output id="wiTkaOut">600</output></div><input type="range" id="wiTka" min="200" max="800" step="5" value="600"></div>
+      <div class="wi-result">
+        <div class="wi-box"><small>Saat ini</small><b id="wiCur">-</b></div>
+        <div class="wi-box"><small>Simulasi</small><b id="wiSim">-</b></div>
+        <div class="wi-box"><small>Selisih</small><b id="wiDelta">-</b></div>
+      </div>
+      <div class="btn-row"><button class="btn" type="button" id="wiResetBtn">Samakan dengan nilai saat ini</button></div>
+      <div class="verdict" id="wiVerdict" style="display:none;"></div>
+      <div class="sub-title">Pengaruh tiap perbaikan kecil</div>
+      <div id="wiSens"></div>
+    </div>
+
+    <div class="card" id="sem5Card">
+      <div class="card-head"><span class="card-title">What-If Semester 5</span><span class="badge" id="sem5Badge">Saat ini</span></div>
+      <div class="card-sub">Naikkan nilai Semester 5 mapel pendukung tiap prodi, lalu lihat proyeksi peluang dan peringkatnya.</div>
+      <div class="range-field"><div class="range-top"><span>Kenaikan nilai Semester 5</span><output id="sem5Out">+0 poin</output></div><input type="range" id="sem5Range" min="0" max="5" step="1" value="0" aria-label="Kenaikan nilai Semester 5"></div>
+      <div class="mini-note" id="sem5Info"></div>
+      <div id="sem5Rank"></div>
+    </div>
+
+    <div class="card" id="compareCard">
+      <div class="card-head"><span class="card-title">Perbandingan Prodi</span><span class="badge" id="cmpCount">0/3</span></div>
+      <div class="card-sub">Sematkan hingga 3 pasangan PTN–prodi.</div>
+      <div class="cmp-add no-print"><button type="button" class="cp-trigger" id="cmpCampusBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg"><span class="cp-logo" aria-hidden="true"></span><span class="cp-text"><strong></strong><small></small></span></button><button type="button" class="cp-trigger" id="cmpProdiBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg"><span class="cp-logo" aria-hidden="true"></span><span class="cp-text"><strong></strong><small></small></span></button></div>
+      <div id="cmpBody"></div>
+    </div>
+
+    <div class="card no-print" id="historyCard">
+      <div class="card-title">Riwayat Skenario</div>
+      <div class="card-sub">Simpan susunan Pilihan 1, Pilihan 2, sematan, dan skor TKA, lalu muat lagi kapan saja.</div>
+      <div class="chip-row"><button type="button" class="chip" data-hname="Skenario Aman">Skenario Aman</button><button type="button" class="chip" data-hname="Skenario Ideal">Skenario Ideal</button><button type="button" class="chip" data-hname="Cadangan">Cadangan</button></div>
+      <div class="history-save"><input type="text" id="historyName" maxlength="40" placeholder="Nama skenario" aria-label="Nama skenario"><button type="button" class="btn btn-primary" id="historySave">Simpan</button></div>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="card"><div class="card-head"><span class="card-title">Prestasi &amp; Sertifikat (maks. 3)</span></div><div id="certBox"></div></div>
+
+    <details class="note-box no-print">
+      <summary>Catatan pribadi &mdash; Strategi</summary>
+      <textarea data-note="strategi" placeholder="Catatan tentang prodi pilihan..." aria-label="Catatan Strategi"></textarea>
+    </details>  </section>
+
+  <!-- TAB 5: BK -->
+  <section id="tab-bk" class="tab-panel">
+    <div class="card" id="summaryCard">
+      <div class="card-head"><span class="card-title">Ringkasan Rasionalisasi SNBP</span></div>
+      <div class="rasio-edit-grid no-print">
+        <div class="field"><label for="sumName">Nama</label><input type="text" id="sumName" maxlength="60" placeholder="Nama siswa"></div>
+        <div class="field"><label for="sumSchool">Sekolah</label><input type="text" id="sumSchool" maxlength="60" placeholder="Nama sekolah"></div>
+      </div>
+      <div id="sumBody"></div>
+      <div class="btn-row no-print">
+        <button class="btn btn-primary" type="button" id="sumPrintBtn">Cetak / PDF ringkasan</button>
+        <button class="btn" type="button" id="sumCopyBtn">Salin teks</button>
+        <button class="btn" type="button" id="pngBtn">Simpan Ringkasan sebagai Gambar</button>
+      </div>
+      <div class="mini-note">Persentase hanya simulasi sederhana, bukan prediksi resmi.</div>
+    </div>
+
+    <div class="card export-box" id="exportCard">
+      <div class="card-title">Cadangkan &amp; Pulihkan Data</div>
+      <div class="card-sub">Ekspor semua data ke file, impor lagi di perangkat lain.</div>
+      <p>Data disimpan di browser ini saja. Buat cadangan sebelum membersihkan data browser.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" id="expBtn">Ekspor data (.json)</button>
+        <button class="btn" type="button" id="impBtn">Impor data</button>
+        <input type="file" id="impFile" class="visually-hidden" accept="application/json,.json" aria-label="Pilih file cadangan">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Flat Bottom Navigation with Labels -->
+<dialog class="profile-dlg no-print" id="profileDlg" aria-labelledby="profileTitle">
+  <div class="pf-head">
+    <div class="pf-ava" id="pfAva" aria-hidden="true">A</div>
+    <div><h2 id="profileTitle" tabindex="-1" autofocus>Profil</h2><p id="pfSchool"></p></div>
+    <button type="button" class="pf-x" id="pfX" aria-label="Tutup profil">×</button>
+  </div>
+  <div class="pf-stats">
+    <div><b id="pfAvg">–</b><small>Rata-rata terbaru</small></div>
+    <div><b id="pfDelta">–</b><small>Sejak awal</small></div>
+    <div><b id="pfFilled">0/5</b><small>Semester terisi</small></div>
+  </div>
+  <div class="pf-box">
+    <h3>Kuota eligible SNBP 2027</h3>
+    <label for="pfTotal">Jumlah siswa kelas 12 di sekolahmu</label>
+    <input type="number" id="pfTotal" inputmode="numeric" min="1" max="2000">
+    <label class="pf-check"><input type="checkbox" id="pfErapor">Sekolah memakai e-Rapor lengkap (+5%)</label>
+    <div id="pfQuota" role="status"></div>
+    <div class="pf-bar" aria-hidden="true"><i id="pfBar" style="width:0"></i></div>
+    <div>Posisimu: <strong id="pfRank"></strong></div>
+    <div class="pf-row"><button type="button" class="btn" id="pfStrat">Cek peringkat</button><button type="button" class="btn" id="pfGraf">Lihat grafik</button></div>
+  </div>
+  <div class="pf-box">
+    <h3>Cadangan data</h3>
+    <div class="pf-row"><button type="button" class="btn" id="pfExp">Ekspor data</button><button type="button" class="btn" id="pfImp">Impor data</button></div>
+  </div>
+  <details class="pf-box"><summary>Ubah data diri</summary>
+  <label for="profName">Nama lengkap atau panggilan</label>
+  <input type="text" id="profName" maxlength="60" autocomplete="name">
+  <label for="profSchool">Asal sekolah</label>
+  <input type="text" id="profSchool" maxlength="60" placeholder="Contoh: SMAN 1 Bandung">
+  <label for="profAkred">Akreditasi sekolah (opsional)</label>
+  <ui-select id="profAkred" aria-label="Akreditasi sekolah" data-options='[["", "Tidak diisi"], ["A", "A"], ["B", "B"], ["C", "C"]]'></ui-select>
+  <div class="profile-actions">
+    <button class="btn" type="button" id="profClose">Tutup</button>
+    <button class="btn btn-primary" type="button" id="profSave">Simpan</button>
+  </div>
+  </details>
+  <div class="profile-extra">
+    <button class="btn" type="button" id="profRedo">Ulangi Panduan Awal</button>
+    <button class="btn btn-danger" type="button" id="profWipe">Reset Semua Data</button>
+  </div>
+</dialog>
+<div class="ob no-print" id="onboard" role="dialog" aria-modal="true" aria-labelledby="obTitle" hidden>
+  <div class="ob-in">
+    <header class="ob-head">
+      <div class="ob-top">
+        <div class="ob-brand"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f5e31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/></svg></i>Rasionalisasi SNBP</div>
+        <button type="button" class="btn" id="obTheme" aria-label="Ganti tema terang atau gelap" title="Terang / Gelap">◐</button>
+      </div>
+      <div class="ob-hero"><h2 id="obTitle" tabindex="-1"></h2><p id="obLead"></p></div>
+      <div class="ob-logos"><div class="campus-logo-sm" data-logo="I"></div><div class="campus-logo-sm" data-logo="UI"></div><div class="campus-logo-sm" data-logo="ITS"></div><div class="campus-logo-sm" data-logo="IPB"></div><div class="campus-logo-sm" data-logo="UNPAD"></div><div class="campus-logo-sm" data-logo="P"></div><span class="more">+6 PTN</span></div>
+      <div class="ob-step"><span id="obStepTxt">Langkah 1 dari 3</span><div class="ob-progress" aria-hidden="true"><i class="on"></i><i id="obBar2"></i><i id="obBar3"></i></div></div>
+    </header>
+    <div class="ob-body">
+
+    <form class="ob-card" id="obStep1" novalidate>
+      <label for="obName">Nama lengkap atau panggilan *</label>
+      <input type="text" id="obName" maxlength="60" autocomplete="name">
+      <label for="obSchool">Asal sekolah *</label>
+      <input type="text" id="obSchool" maxlength="60" placeholder="Contoh: SMAN 1 Bandung">
+      <label for="obAkred">Akreditasi sekolah (opsional)</label>
+      <ui-select id="obAkred" aria-label="Akreditasi sekolah" data-options='[["", "Lewati"], ["A", "A"], ["B", "B"], ["C", "C"]]'></ui-select>
+      <div class="ob-err" id="obErr1" role="alert"></div>
+      <button type="submit" class="btn btn-primary">Lanjut</button>
+    </form>
+
+    <div id="obStep2" class="ob-stack" hidden>
+      <form class="ob-card" id="obQuick" novalidate>
+        <label>Isi Nilai Sekarang: rata-rata rapor per semester</label>
+        <div class="ob-sems" id="obSems"></div>
+        <p class="ob-note" style="margin-bottom:8px">Boleh isi sebagian. Nilai tiap mapel diperkirakan dari rata-rata ini dan bisa dikoreksi di tab Rapor.</p>
+        <div class="ob-err" id="obErr2" role="alert"></div>
+        <button type="submit" class="btn btn-primary">Lanjut pilih target</button>
+        <button type="button" class="ob-link" id="obDetail" style="width:100%">Atau isi detail 18 mapel</button>
+      </form>
+      <button type="button" class="btn ob-later" id="obLater">Isi Nanti</button>
+      <button type="button" class="btn" id="obBack">Kembali</button>
+    </div>
+
+    <div id="obStep3" class="ob-stack" hidden>
+<div class="ob-card ob-target"><h3>Pilihan 1 (utama)</h3><div class="cp-field"><span class="cp-label">Universitas</span><button type="button" class="cp-trigger" id="obC1" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg"><span class="cp-logo" aria-hidden="true"></span><span class="cp-text"><strong></strong><small></small></span><svg class="icon cp-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div><div class="cp-field"><span class="cp-label">Fakultas / Prodi</span><button type="button" class="cp-trigger" id="obP1" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg"><span class="cp-logo" aria-hidden="true"></span><span class="cp-text"><strong></strong><small></small></span><svg class="icon cp-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div></div>
+<div class="ob-card ob-target"><h3>Pilihan 2 (cadangan, opsional)</h3><div class="cp-field"><span class="cp-label">Universitas</span><button type="button" class="cp-trigger" id="obC2" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg"><span class="cp-logo" aria-hidden="true"></span><span class="cp-text"><strong></strong><small></small></span><svg class="icon cp-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div><div class="cp-field"><span class="cp-label">Fakultas / Prodi</span><button type="button" class="cp-trigger" id="obP2" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg"><span class="cp-logo" aria-hidden="true"></span><span class="cp-text"><strong></strong><small></small></span><svg class="icon cp-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div></div>
+<button type="button" class="btn btn-primary" id="obDone" disabled>Simpan &amp; Masuk Dashboard</button>
+<button type="button" class="btn" id="obBack3">Kembali</button>
+</div>
+
+    <button type="button" class="ob-link" id="obImport">Punya file cadangan? Impor di sini</button>
+    <p class="ob-note">Data disimpan di browser ini saja. Hasil berupa simulasi, bukan prediksi resmi SNPMB.</p>
+    </div>
+  </div>
+</div>
+<!-- Custom Campus Picker: bottom sheet (HP) / popover (desktop) -->
+<dialog class="cp-dlg no-print" id="cpDlg" aria-labelledby="cpTitle">
+  <div class="cp-head" id="cpHead">
+    <span class="cp-handle" aria-hidden="true"></span>
+    <h2 id="cpTitle">Pilih Kampus</h2>
+    <button type="button" class="cp-x" id="cpClose" aria-label="Tutup">&times;</button>
+  </div>
+  <div class="cp-search">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="search" id="cpSearch" placeholder="Cari kampus atau kota..." autocomplete="off" enterkeyhint="search" aria-label="Cari kampus">
+  </div>
+  <div class="cp-list" id="cpList" role="listbox" aria-labelledby="cpTitle"></div>
+  <div class="cp-empty empty-state" id="cpEmpty" role="status" hidden><strong>Tidak ditemukan</strong><button type="button" class="btn btn-primary" id="cpReset">Reset Filter</button></div>
+</dialog>
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="quick-bar no-print" aria-label="Pintasan cepat">
+  <button type="button" data-quick="rapor"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Rapor</span></button>
+  <button type="button" data-quick="tka"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="12" x2="20" y2="12"/><circle cx="14" cy="12" r="3"/></svg><span>Simulasi TKA</span></button>
+  <button type="button" data-quick="rasio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Rasionalisasi</span></button>
+  <button type="button" data-quick="banding"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span>Perbandingan</span></button>
+</nav>
+<nav class="bottom-nav no-print" aria-label="Navigasi Utama">
+  <button class="nav-item active" data-tab="home">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="nav-item" data-tab="grafik">
+    <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span>Grafik</span>
+  </button>
+  <button class="nav-item" data-tab="tabel">
+    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+    <span>Rapor</span>
+  </button>
+  <button class="nav-item" data-tab="strategi">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+    <span>Strategi</span>
+  </button>
+  <button class="nav-item" data-tab="bk">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Ringkasan</span>
+  </button>
+</nav>
+
+<script src="js/data-ptn.js"></script>
+<script src="js/ui-effects.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
