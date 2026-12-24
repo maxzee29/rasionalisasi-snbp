@@ -86,6 +86,7 @@ function cleanSubjects(saved) {
       const v = hit && Array.isArray(hit.s) ? hit.s[i] : null;
       return v === null || v === undefined || v === "" || isNaN(v) ? null : Math.min(100, Math.max(0, Number(v)));
     });
+    if (hit && /^[01]{5}$/.test(hit.mask)) d.mask = hit.mask;
     return d;
   });
 }
@@ -357,6 +358,7 @@ themeToggle.addEventListener("click", () => {
 });
 
 function switchTab(target) {
+  if (window.snbpRaporIntro) window.snbpRaporIntro[target === "tabel" ? "refresh" : "leave"]();
   document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
   document.querySelectorAll(".quick-bar button").forEach(b => b.classList.remove("active"));
@@ -549,7 +551,8 @@ document.getElementById("raporBody").addEventListener("click", e => {
 document.getElementById("filterSelect").addEventListener("change", renderTable);
 // Mode edit dari data contoh mulai dari tabel kosong agar nilai contoh tidak tercampur
 function setEditMode(on) {
-  if (on && window.raporIntro) window.raporIntro.finish();
+  // mode edit harus selalu terlihat, dari jalur mana pun (mis. onboarding)
+  if (on && window.snbpRaporIntro) window.snbpRaporIntro.done();
   editMode = on;
   if (on && !isEdited) subjects.forEach(s => s.s = [null, null, null, null, null]);
   if (!on && !isEdited) subjects = copyDemo();
@@ -925,7 +928,7 @@ rasioTkaRange.addEventListener("input", () => {
   updateRasioUI();
 });
 
-document.getElementById("rasioGoRaporBtn").addEventListener("click", () => switchTab("tabel"));
+document.getElementById("rasioGoRaporBtn").addEventListener("click", () => { switchTab("tabel"); window.snbpRaporIntro && window.snbpRaporIntro.done(); });
 
 updateRasioUI();
 
@@ -1588,14 +1591,18 @@ if (store.get(FLAG) !== "true") open();
   const num = t => { const v = Number(String(t || "").trim().replace(",", ".")); return String(t || "").trim() && v >= 200 && v <= 800 ? v : null; };
   const nama = i => i < 3 ? WAJIB[i] : d.pilih[i - 3] || "";
   const dua = v => v.toFixed(2).replace(".", ",");
-  $("tkaRows").innerHTML = [0, 1, 2, 3, 4].map(i => `<div class="tka-row">${i < 3 ? `<label for="tka${i}">${WAJIB[i]}</label>` : `<ui-select id="tkaSel${i}" aria-label="Mapel pilihan ${i - 2}" data-options="${JSON.stringify([["", "Pilih mapel " + (i - 2)], ...PILIHAN.map(p => [p, p])]).replace(/"/g, "&quot;")}"></ui-select>`}<input id="tka${i}" inputmode="decimal" maxlength="6" placeholder="200–800" aria-label="Skor TKA ${i < 3 ? WAJIB[i] : "pilihan " + (i - 2)}"><small id="tkaNote${i}"></small></div>`).join("");
+  $("tkaRows").innerHTML = [0, 1, 2, 3, 4].map(i => `${i === 0 ? '<h3 class="tka-group">Mapel wajib</h3>' : i === 3 ? '<h3 class="tka-group">Mapel pilihan</h3>' : ''}<div class="tka-row">${i < 3 ? `<label for="tka${i}">${WAJIB[i]}</label>` : `<ui-select id="tkaSel${i}" aria-label="Mapel pilihan ${i - 2}" data-options="${JSON.stringify([["", "Pilih mapel " + (i - 2)], ...PILIHAN.map(p => [p, p])]).replace(/"/g, "&quot;")}"></ui-select>`}<input id="tka${i}" inputmode="decimal" maxlength="6" placeholder="200–800" aria-label="Skor TKA ${i < 3 ? WAJIB[i] : "pilihan " + (i - 2)}"><i class="tka-bar" aria-hidden="true"><i></i></i><small id="tkaNote${i}"></small></div>`).join("");
   const lengkap = () => [0, 1, 2, 3, 4].map(i => nama(i) ? num(d.skor[i]) : null);
   function paint() {
     const v = lengkap(), n = v.filter(x => x !== null).length;
     [0, 1, 2, 3, 4].forEach(i => {
       const raw = String($("tka" + i).value).trim(), x = num(raw);
       $("tka" + i).setAttribute("aria-invalid", String(!!raw && x === null));
-      $("tkaNote" + i).textContent = raw && x === null ? "Skor harus 200–800" : x >= 725 ? "★ Istimewa" : "";
+      $("tkaNote" + i).textContent = raw && x === null ? "Skor harus 200–800" : x >= 725 ? "★ Istimewa" : x !== null ? dua(725 - x).replace(",00", "") + " poin lagi ke Istimewa" : "";
+      const row = $("tka" + i).closest(".tka-row");
+      row.style.setProperty("--p", (x === null ? 0 : (x - 200) / 6) + "%");
+      row.classList.toggle("top", x >= 725);
+      row.classList.toggle("bad", !!raw && x === null);
     });
     $("tkaStatus").textContent = n + "/5 terisi";
     const rata = n === 5 ? v.reduce((a, b) => a + b) / 5 : null;
@@ -1605,7 +1612,7 @@ if (store.get(FLAG) !== "true") open();
       const m = isi.reduce((a, o) => a + o.x, 0) / isi.length;
       return `<div class="tk-top"><div><span>${n === 5 ? "Rata-rata 5 mapel" : "Rata-rata sementara"}</span><b>${dua(m)}</b></div><em>${isi.filter(o => o.x >= 725).length} mapel Istimewa</em></div>`
         + `<div class="tk-scale" aria-hidden="true"><i style="width:${pos(m)}%"></i><u style="left:${pos(725)}%"></u></div><div class="tk-ends"><span>200</span><span>Istimewa 725</span><span>800</span></div>`
-        + `<ul>${isi.map(o => `<li><span>${o.n}</span><i><i style="width:${pos(o.x)}%"></i></i><b>${String(o.x).replace(".", ",")}</b></li>`).join("")}</ul>`;
+      ;
     })() : "<p>Isi nilai untuk melihat ringkasannya.</p>";
     $("tkaSrcMine").disabled = rata === null;
     $("tkaSrcMine").textContent = rata === null ? "Nilai TKA saya (belum lengkap)" : "Nilai TKA saya (" + Math.round(rata) + ")";
@@ -1852,7 +1859,137 @@ syncDash();
 
 (()=>{document.querySelectorAll('[data-src]').forEach(el=>{const src=document.getElementById(el.dataset.src);if(!src)return;const sync=()=>el.textContent=src.textContent.trim()||'–';new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true});sync();});})();
 
-// ===== Intro Rapor, pintasan, What-If Sem 5, perbandingan, riwayat skenario, ekspor PNG =====
+/* Intro 2 slide di tab Rapor */
+(function () {
+  const $ = id => document.getElementById(id), KEY = "snbp_raporIntroDone";
+  const flow = $("raporIntroFlow"), main = $("raporMainContent"), slides = [$("raporSlide1"), $("raporSlide2")];
+
+  function animate(el, cls) {
+    el.classList.remove("rapor-in", "rapor-in-next", "rapor-in-prev");
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+  function slide(n, cls) {
+    slides.forEach((s, i) => s.hidden = i !== n);
+    animate(slides[n], cls);
+  }
+  const wizard = $("raporWizard"), result = $("raporResult");
+  let sem = 0;
+  const stash = {};  // nilai yang dimatikan toggle, agar bisa dikembalikan
+  const isOn = (sub, i) => sub.mask[i] === "1" || sub.s[i] !== null;
+  const setMask = (sub, i, v) => sub.mask = sub.mask.slice(0, i) + (v ? "1" : "0") + sub.mask.slice(i + 1);
+
+  function only(el) {
+    [flow, main, wizard, result].forEach(v => v.hidden = v !== el);
+  }
+  function redraw() { updateKPIs(); renderTable(); renderCharts(); }
+  // data contoh tidak boleh tampak hilang kalau wizard ditinggal tanpa mengisi
+  function leave() { if (!isEdited && !wizard.hidden) { subjects = copyDemo(); redraw(); wizard.hidden = true; } }
+
+  function renderWizard() {
+    $("rwMsg").textContent = "";
+    $("rwSems").innerHTML = [0, 1, 2, 3, 4].map(i => `<button type="button" data-sem="${i}" aria-pressed="${i === sem}" aria-label="Semester ${i + 1}">Sem ${i + 1}</button>`).join("");
+    $("rwList").innerHTML = subjects.map((sub, r) => {
+      const on = isOn(sub, sem), v = sub.s[sem];
+      return `<div class="card"><div><span class="rw-name">${sub.name}</span><label class="rw-switch"><input type="checkbox" data-row="${r}" ${on ? "checked" : ""} aria-label="${sub.name} masuk rapor">Masuk rapor</label></div><input class="rw-score" type="number" inputmode="decimal" min="0" max="100" placeholder="–" data-row="${r}" value="${v === null ? "" : v}" ${on ? "" : "disabled"} aria-label="Nilai ${sub.name} semester ${sem + 1}"></div>`;
+    }).join("");
+    $("rwNext").textContent = sem < 4 ? `Lanjut Semester ${sem + 2} →` : "Lihat Hasil →";
+  }
+  function openWizard(n) {
+    if (editMode) setEditMode(false);
+    if (wizard.hidden && !isEdited) subjects.forEach(s => s.s = [null, null, null, null, null]);
+    sem = n; renderWizard(); only(wizard); animate(wizard, "rapor-in");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("rwTitle").focus({ preventScroll: true });
+  }
+  function openResult() {
+    const rows = subjects.filter(sub => [0, 1, 2, 3, 4].some(i => isOn(sub, i)));
+    $("rrBig").textContent = fmtOr(getOverallAverage(getSemAverages()));
+    $("rrList").innerHTML = rows.map(sub => `<div class="rr-row"><span>${sub.name}<small>${sub.s.map(v => v === null ? "–" : v).join(" ")}</small></span><span>${fmtOr(calcSubjectAvg(sub))}</span></div>`).join("");
+    redraw(); only(result); animate(result, "rapor-in");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("rrBig").focus({ preventScroll: true });
+  }
+
+  $("rwSems").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) { sem = Number(b.dataset.sem); renderWizard(); $("rwSems").children[sem].focus({ preventScroll: true }); }
+  });
+  $("rwList").addEventListener("input", e => {
+    const t = e.target;
+    if (!t.classList.contains("rw-score")) return;
+    const sub = subjects[t.dataset.row], raw = t.value.trim();
+    sub.s[sem] = raw === "" ? null : Math.min(100, Math.max(0, Number(raw)));
+    if (raw !== "") setMask(sub, sem, true);
+    saveSubjects(false); updateKPIs();
+  });
+  $("rwList").addEventListener("change", e => {
+    const t = e.target, sub = subjects[t.dataset.row];
+    const box = t.closest(".card").querySelector(".rw-score");
+    if (t === box) { box.value = sub.s[sem] === null ? "" : sub.s[sem]; return; }
+    const key = sub.name + sem;
+    if (!t.checked) { stash[key] = sub.s[sem]; sub.s[sem] = null; }
+    else if (stash[key] != null) sub.s[sem] = stash[key];
+    setMask(sub, sem, t.checked);
+    box.disabled = !t.checked;
+    box.value = sub.s[sem] === null ? "" : sub.s[sem];
+    if (isEdited) { saveSubjects(false); updateKPIs(); }
+  });
+  $("rwNext").addEventListener("click", () => {
+    if (sem < 4) openWizard(sem + 1);
+    else if (!isEdited || !subjects.some(x => x.s.some(v => v !== null))) $("rwMsg").textContent = "Isi minimal satu nilai dulu.";
+    else openResult();
+  });
+  $("rwBack").addEventListener("click", () => {
+    if (sem > 0) return openWizard(sem - 1);
+    leave(); redraw(); refresh();
+  });
+  $("rrEdit").addEventListener("click", () => openWizard(0));
+  $("rrTable").addEventListener("click", () => { redraw(); done(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("raporWizardBtn").addEventListener("click", () => openWizard(0));
+
+  function showIntro() {
+    only(flow);
+    slide(0, "rapor-in");
+  }
+  function showMain() {
+    const wasHidden = main.hidden;
+    only(main);
+    if (wasHidden) animate(main, "rapor-in");
+  }
+  function done() { store.set(KEY, "true"); showMain(); }
+  // pengguna yang sudah punya nilai tersimpan tidak perlu intro
+  function refresh() { if (isEdited && (!wizard.hidden || !result.hidden)) return; if (store.get(KEY) === "true" || isEdited) showMain(); else showIntro(); }
+
+  function go(el) {
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+  function toSlide(n, cls) {
+    slide(n, cls);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    slides[n].querySelector(".rapor-intro-title").focus({ preventScroll: true });
+  }
+
+  $("raporStartBtn").addEventListener("click", () => toSlide(1, "rapor-in-next"));
+  $("raporBackBtn").addEventListener("click", () => toSlide(0, "rapor-in-prev"));
+  $("raporSkipBtn").addEventListener("click", () => { done(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("raporPickEdit").addEventListener("click", () => {
+    store.set(KEY, "true");
+    openWizard(0);
+  });
+  $("raporPickCsv").addEventListener("click", () => {
+    done();
+    $("csvPanel").hidden = false;
+    go($("raporTableCard"));
+    $("csvText").focus({ preventScroll: true });
+  });
+  $("raporPickTka").addEventListener("click", () => { done(); go($("tkaCard")); });
+  $("raporGuideBtn").addEventListener("click", () => { showIntro(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  window.snbpRaporIntro = { refresh, done, leave };
+  refresh();
+})();
+// ===== Pintasan, What-If Sem 5, perbandingan, riwayat skenario, ekspor PNG =====
 (function () {
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1863,34 +2000,6 @@ const behavior = () => reducedMotion.matches ? "auto" : "smooth";
 const scrollToEl = el => setTimeout(() => el.scrollIntoView({ behavior: behavior(), block: "start" }), 60);
 
 $("printBtn").addEventListener("click", () => window.print());
-
-// ---------- Intro 2 slide di tab Rapor ----------
-const INTRO_KEY = "raporIntroDone";
-const flow = $("raporIntroFlow"), mainBox = $("raporMainContent");
-function slide(n, focus) {
-  [1, 2].forEach(i => $("raporSlide" + i).hidden = i !== n);
-  if (focus) $("raporSlide" + n).querySelector("h2").focus({ preventScroll: true });
-}
-function showIntro() { mainBox.hidden = true; flow.hidden = false; slide(1); }
-function finishIntro() {
-  store.set(INTRO_KEY, "true");
-  flow.hidden = true;
-  mainBox.hidden = false;
-}
-window.raporIntro = { finish: finishIntro };
-if (store.get(INTRO_KEY) !== "true") showIntro();
-$("introAgainBtn").addEventListener("click", () => { showIntro(); window.scrollTo({ top: 0, behavior: behavior() }); });
-flow.addEventListener("click", e => {
-  const b = e.target.closest("[data-intro]");
-  if (!b) return;
-  const act = b.dataset.intro;
-  if (act === "next") return slide(2, true);
-  if (act === "back") return slide(1, true);
-  finishIntro();
-  if (act === "edit") { setEditMode(true); scrollToEl($("raporBody").closest(".card")); }
-  else if (act === "csv") { $("csvPanel").hidden = false; scrollToEl($("raporBody").closest(".card")); $("csvText").focus({ preventScroll: true }); }
-  else if (act === "tka") scrollToEl($("tkaCard"));
-});
 
 // ---------- Pintasan melayang (HP) ----------
 const quick = document.querySelector(".quick-bar");

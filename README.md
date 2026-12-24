@@ -8,7 +8,7 @@ Dashboard untuk memperkirakan posisi dan peluang SNBP dari nilai rapor Semester 
 
 ## Fitur
 
-- Input nilai rapor 18 mapel (edit langsung, impor CSV / tempel Excel, ekspor CSV) dengan panduan 2 slide
+- Input nilai rapor 18 mapel (edit langsung, impor CSV / tempel Excel, ekspor CSV) dengan panduan 2 slide, isian per semester, dan layar Hasil Rapor
 - Rata-rata, grafik tren, peringkat mapel, dan cek konsistensi
 - Rasionalisasi Pilihan 1 & 2: peluang, rasio keketatan, urutan pilihan, rincian TPB ITB
 - Nilai TKA 2026 dan slider simulasi IRT 200–800
