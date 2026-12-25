@@ -30,7 +30,10 @@ function draw() {
   g.fillStyle = "rgba(255,255,255,.08)";
   [[980, 100, 300], [60, H - 80, 260]].forEach(c => { g.beginPath(); g.arc(c[0], c[1], c[2], 0, 7); g.fill(); });
   const top = (H - 1260) / 2;
-  text("Rasionalisasi SNBP", 56, top + 62, 46, 700, "#fff");
+  box(56, top + 14, 68, 68, 16, "#fff");
+  g.save(); g.translate(56, top + 14); g.scale(68 / 120, 68 / 120); g.fillStyle = main;
+  g.fill(new Path2D("M60 18 104 36 60 54 16 36ZM96 39h4v23h-4ZM30 80h14v22H30ZM53 70h14v32H53ZM76 60h14v42H76Z")); g.restore();
+  text("Rasionalisasi SNBP", 144, top + 64, 46, 700, "#fff");
   text("SNBP 2027", 1024, top + 60, 28, 500, "#fff", "right");
   box(48, top + 100, 984, 1000, 40, "#fff");
   const ink = "#171717", mute = "#666a70", soft = "#f2f3f5", y = top + 100;

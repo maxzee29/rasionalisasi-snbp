@@ -1542,8 +1542,8 @@ body{padding-bottom:0}
 .greeting{order:0}
 .brand{display:inline-flex;align-items:center;gap:9px;color:var(--primary);-webkit-text-fill-color:var(--primary);text-decoration:none;font-size:1.2rem;font-weight:800;letter-spacing:-.03em}
 .brand svg{width:32px;height:32px;flex-shrink:0}
-.brand rect{fill:var(--primary)}
-.brand path{fill:none;stroke:var(--primary-fg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{fill:var(--primary-fg)}
+.brand .lg-bg{fill:var(--primary)}
 .menu-btn{order:3;display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border:0;border-radius:50%;background:var(--menu-btn);color:var(--text);cursor:pointer}
 .menu-btn .icon{width:24px;height:24px}
 .menu-btn:focus-visible,.brand:focus-visible,.crumb button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
