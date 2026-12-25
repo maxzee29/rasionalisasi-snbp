@@ -85,6 +85,6 @@ body{font-variant-numeric:tabular-nums}
 /* ===== v20: permukaan solid, kontras tinggi ===== */
 :root,:root[data-theme="light"]{--bg:#f4f6f8;--bg-card:#fff;--bg-input:#f5f7f9;--border:#dde3ea;--text:#0f172a;--text-muted:#526075;--lg-soft:#f5f7f9;--lg-glass:#fff;--lg-edge:#dde3ea;--lg-line:transparent;--lg-shine:transparent}
 :root[data-theme="dark"]{--bg:#0e1116;--bg-card:#171b22;--bg-input:#1e232c;--border:#2c333e;--text:#f1f5f9;--text-muted:#a3aebe;--lg-soft:#1e232c;--lg-glass:#171b22;--lg-edge:#2c333e;--lg-line:transparent;--lg-shine:transparent}
-/* ===== v22: palet terang + aksen pink ===== */
-:root,:root[data-theme="light"]{--bg:#f9fafb;--text:#121217;--text-muted:#5f6068;--border:#e6e6eb;--bg-input:#f6f6f8;--lg-soft:#f6f6f8;--lg-edge:#e6e6eb;--primary:#e11d74;--primary-dark:#a81254;--primary-soft:rgba(225,29,116,.1);--primary-muted:#f2a2c6;--hero-gradient:linear-gradient(140deg,#d0196a,#9d1150);--support-sticky-bg:#fcebf3;--menu-btn:#f2f1f6}
+/* ===== v22: palet terang + aksen hijau ===== */
+:root,:root[data-theme="light"]{--bg:#f9fafb;--text:#121217;--text-muted:#5f6068;--border:#e6e6eb;--bg-input:#f6f6f8;--lg-soft:#f6f6f8;--lg-edge:#e6e6eb;--primary:#2d5a2e;--primary-dark:#1d3f1e;--primary-soft:rgba(45,90,46,.11);--primary-muted:#84b086;--hero-gradient:linear-gradient(140deg,#2f5e31,#1c3d1e);--support-sticky-bg:#eaf3ea;--menu-btn:#f2f1f6}
 :root[data-theme="dark"]{--menu-btn:#232833}

@@ -107,7 +107,7 @@ const fmtOr = v => v > 0 ? fmt(v) : "–";
 
 // Accent Theme Color Picker
 const ACCENT_STORAGE_KEY = "snbp_accent_v1";
-const DEFAULT_ACCENT = "#e11d74";
+const DEFAULT_ACCENT = "#2d5a2e";
 const ACCENT_PRESETS = [
   { name: "Pink", hex: "#e11d74" },
   { name: "Deep Slate Blue", hex: "#1e40af" },
