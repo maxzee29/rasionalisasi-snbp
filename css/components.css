@@ -1684,3 +1684,11 @@ body{padding-bottom:0}
 .pd-pick span{display:block;font-size:12px;color:var(--text-muted)}
 .pd-pick b{font-size:14px}
 .pd-rank{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--primary-soft);font-size:13px}
+/* bagikan hasil */
+.sh .wz-btn{min-height:50px;width:100%}
+.sh-row{display:flex;gap:10px;margin:10px 0}
+.sh-chip{flex:1;min-height:44px;border:1.5px solid var(--border);border-radius:99px;background:none;color:var(--text);font:600 14px var(--font-sans);cursor:pointer}
+.sh-chip[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.sh-preview{display:block;max-width:100%;max-height:42dvh;margin:4px auto 12px;border-radius:var(--radius-md)}
+.sh-wa{display:block;margin:0 auto;min-height:44px;border:0;background:none;color:var(--primary);font:700 14px var(--font-sans);cursor:pointer}
+.sh-msg{min-height:20px;text-align:center;font-size:13px;color:var(--text-muted)}
