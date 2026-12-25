@@ -1692,3 +1692,25 @@ body{padding-bottom:0}
 .sh-preview{display:block;max-width:100%;max-height:42dvh;margin:4px auto 12px;border-radius:var(--radius-md)}
 .sh-wa{display:block;margin:0 auto;min-height:44px;border:0;background:none;color:var(--primary);font:700 14px var(--font-sans);cursor:pointer}
 .sh-msg{min-height:20px;text-align:center;font-size:13px;color:var(--text-muted)}
+
+/* ikon & tata letak ringkasan, cadangan, footer */
+#shareBtn::before,#sumPrintBtn::before,#sumCopyBtn::before,#pngBtn::before,#expBtn::before,#impBtn::before,#exportCard .card-title::before,#summaryCard .mini-note::before{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+#shareBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M7 8l5-5 5 5M5 12v8h14v-8'/%3E%3C/svg%3E")}
+#sumPrintBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9V3h12v6M6 17H3V9h18v8h-3M7 14h10v7H7z'/%3E%3C/svg%3E")}
+#sumCopyBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9h11v11H9zM5 15H4V4h11v1'/%3E%3C/svg%3E")}
+#pngBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h18v16H3zM3 17l5-5 4 4 3-3 6 6M15 8h.01'/%3E%3C/svg%3E")}
+#expBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M4 20h16'/%3E%3C/svg%3E")}
+#impBtn{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M7 8l5-5 5 5M4 20h16'/%3E%3C/svg%3E")}
+#shareBtn,#sumPrintBtn,#sumCopyBtn,#pngBtn,#expBtn,#impBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;text-align:center}
+#summaryCard .btn-row,#exportCard .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#shareBtn,#pngBtn{grid-column:1/-1}
+#summaryCard .mini-note{display:flex;gap:10px;align-items:center;padding:12px;border-radius:var(--radius-sm);background:var(--primary-soft)}
+#summaryCard .mini-note{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7h.01'/%3E%3C/svg%3E")}
+#exportCard{background:linear-gradient(160deg,var(--primary-soft),var(--bg-card) 55%)}
+#exportCard .card-title{display:flex;align-items:center;gap:12px;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5'/%3E%3C/svg%3E")}
+#exportCard .card-title::before{width:32px;height:32px;color:var(--primary)}
+.site-footer .quick-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.site-footer .quick-bar button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-card);text-align:left}
+.site-footer .quick-bar .icon{display:block;flex:none;width:22px;height:22px;color:var(--primary)}
+.site-footer .foot-cols nav.quick-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.site-footer .foot-cols nav.quick-bar button{width:100%;justify-content:flex-start;margin:0}
