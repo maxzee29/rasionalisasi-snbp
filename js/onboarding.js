@@ -54,7 +54,7 @@ function body() {
   if (n === 3) return `<p>Pilihlah jenis sekolah kamu saat ini</p>${radio("jenis", "SMA", "SMA")}${radio("jenis", "SMK", "SMK")}${radio("jenis", "MA", "ALIYAH/PESANTREN")}${d.jenis ? `<label class="wz-field"><span class="cp-label">Nama sekolah (opsional)</span><input class="wz-input" id="wzSchool" maxlength="60" placeholder="Contoh: SMAN 1 Bandung" value="${esc(d.school)}"></label>` : ""}`;
   if (n === 4) {
     const sems = [0, 1, 2, 3, 4].filter(filled);
-    return (sems.length || hasTka() ? "" : `${BOX}<h3>Belum Ada Nilai</h3>`) + `<p>Lengkapi semua nilai <strong>Tes Kemampuan Akademik (jika ada) dan Rapor</strong> kamu dari semester 1 hingga semester 5</p>`
+    return (sems.length || hasTka() ? "" : `${BOX}<h3>Belum Ada Nilai</h3>`) + `<p>Lengkapi semua nilai <strong>Tes Kemampuan Akademik (wajib untuk SNBP 2027) dan Rapor</strong> kamu dari semester 1 hingga semester 5</p>`
       + action("Tes Kemampuan Akademik", "tka", hasTka()) + action("Nilai Rapor", "rapor", false) + sems.map(i => action("Semester " + (i + 1), "rapor", true, i)).join("")
       + (sems.length ? "" : '<button type="button" class="wz-later" data-act="later">Isi nanti</button>');
   }
