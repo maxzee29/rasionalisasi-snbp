@@ -1718,7 +1718,9 @@ const INFO = {
   ITS: ["Surabaya", "sepuluh november"], IPB: ["Bogor", "institut pertanian bogor"], UNPAD: ["Sumedang", "jatinangor bandung"],
   UNDIP: ["Semarang", ""], UNAIR: ["Surabaya", ""], UB: ["Malang", "unibraw"], UNS: ["Surakarta", "solo sebelas maret"],
   P: ["Bandung", "politeknik"],
-  POLMAN: ["Bandung", "politeknik manufaktur polman"]
+  POLMAN: ["Bandung", "politeknik manufaktur polman"],
+  USU: ["Medan", "sumatera utara"],
+  UPI: ["Bandung", "pendidikan indonesia bumi siliwangi"]
 };
 const name = key => CAMPUS_MAP[key].short, full = key => CAMPUS_MAP[key].uni;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
