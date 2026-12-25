@@ -35,3 +35,11 @@
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .prodi-item:hover,.target-pill:hover,.scen-item:hover,.cmp-head:hover,.sem5-list li:hover,.cp-opt:hover,.bento-card.clickable:hover,.btn:active,.chip:active{transform:none!important}
 }
+
+/* Wizard Analisis SNBP */
+.wz-slide{animation:wzIn 320ms cubic-bezier(.22,1,.36,1)}
+.wz-arc{transition:stroke-dashoffset 600ms cubic-bezier(.22,1,.36,1)}
+.wz{transition:opacity 320ms cubic-bezier(.22,1,.36,1),transform 320ms cubic-bezier(.22,1,.36,1)}
+.wz.leaving{opacity:0;transform:translateY(24px)}
+@keyframes wzIn{from{opacity:0;transform:translateX(24px)}}
+@media (prefers-reduced-motion:reduce){.wz-slide{animation:none}.wz,.wz-arc{transition:none}}

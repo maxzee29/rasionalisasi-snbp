@@ -1504,14 +1504,14 @@ $("obDone").addEventListener("click", () => {
 $("obBack").addEventListener("click", () => step(1));
 $("obTheme").addEventListener("click", () => $("themeToggle").click());
 $("obImport").addEventListener("click", () => $("impBtn").click());
-$("profRedo").addEventListener("click", () => { $("profileDlg").close(); open(); });
 $("profWipe").addEventListener("click", () => {
   if (!confirm("Hapus SEMUA data (profil, nilai, catatan, skenario, timeline) dari browser ini? Tidak bisa dibatalkan.")) return;
   store.keys().forEach(k => store.remove(k));
   store.remove("raporIntroDone");
+  store.remove("snbpOnboardingDone");
   location.reload();
 });
-if (store.get(FLAG) !== "true") open();
+// Panduan otomatis & tombol ulang kini ditangani js/onboarding.js
 })();
 
 // Jadwal SNPMB 2027 (diumumkan Desember 2026). Cek ulang di snpmb.id; ubah tanggal di sini bila direvisi.
