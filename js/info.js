@@ -4,10 +4,10 @@
 const card = (title, body) => `<div class="card info-card"><h3>${title}</h3>${body}</div>`;
 const chips = a => `<div class="info-chips">${a.map(x => `<span>${x}</span>`).join("")}</div>`;
 const quota = [["A", 40], ["B", 30], ["C / lainnya", 20]].map(([k, v]) => `<div class="info-bar"><span>${k}</span><i><b style="width:${v * 2}%"></b></i><strong>${v}%</strong></div>`).join("");
-// [label, keterangan, mulai, selesai]
-const dates = [["29 Des 2026", "Pengumuman kuota sekolah (sanggah s.d. 15 Jan)", "2026-12-29"], ["4 Jan – 1 Feb 2027", "Sekolah mengisi PDSS", "2027-01-04", "2027-02-01"], ["13 Jan – 16 Feb 2027", "Registrasi akun SNPMB siswa", "2027-01-13", "2027-02-16"], ["2 – 16 Feb 2027", "Pendaftaran SNBP", "2027-02-02", "2027-02-16"], ["30 Mar 2027", "Pengumuman hasil SNBP", "2027-03-30"]];
-const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-const timeline = dates.map(([l, t, a, z]) => `<li class="${today > (z || a) ? "done" : today >= a ? "now" : ""}"><b>${l}</b><span>${t}</span></li>`).join("");
+// hbar([label, nilai, teks]): batang mendatar relatif terhadap nilai maksimum
+const hbar = (rows, max) => rows.map(([k, v, t]) => `<div class="info-bar wide"><span>${k}</span><i><b style="width:${Math.max(2, v / max * 100)}%"></b></i><strong>${t}</strong></div>`).join("");
+const rank = [29.82, 23.87, 21.62, 20.68, 20.19, 19.70, 19.22, 19.28, 19.98];
+const rankChart = `<div class="info-rank">${rank.map((v, i) => `<div><em>${v.toFixed(1).replace(".", ",")}</em><b style="height:${v * 4}px"></b><span>${i * 5}–${i * 5 + 5}</span></div>`).join("")}</div>`;
 const faq = [
   ["Apa itu rasionalisasi SNBP?", "Membandingkan nilai rapor dan prestasimu dengan daya tampung serta peminat prodi tujuan, supaya pilihanmu realistis. Hasilnya perkiraan, bukan penentu kelulusan."],
   ["Apakah TKA wajib?", "Ya. Untuk SNBP 2027 siswa harus punya nilai TKA lengkap. Panitia belum mencantumkan nilai minimal, dan TKA tidak disebut sebagai komponen berbobot."],
@@ -19,8 +19,11 @@ box.className = "info no-print";
 box.innerHTML = `<h2>Panduan SNBP 2027</h2>`
   + card("Komponen penilaian", `<div class="info-split"><div><b>Min. 50%</b><span>Rata-rata rapor semua mapel</span></div><div><b>Maks. 50%</b><span>Maks. 2 mapel pendukung, portofolio, dan/atau prestasi</span></div></div><p>Komposisi pastinya ditentukan tiap PTN.</p>`)
   + card("Kuota eligible per akreditasi", quota + "<p>+5% jika sekolah mengisi PDSS dengan e-Rapor lengkap.</p>")
-  + card("Nilai TKA (syarat wajib)", chips(["Bahasa Indonesia", "Matematika", "Bahasa Inggris", "Mapel pilihan 1", "Mapel pilihan 2"]))
-  + card("Jadwal SNBP 2027", `<ol class="info-time">${timeline}</ol>`)
+  + card(`Nilai TKA <span class="info-badge">Syarat wajib</span>`, chips(["Bahasa Indonesia", "Matematika", "Bahasa Inggris", "Mapel pilihan 1", "Mapel pilihan 2"]))
+  + `<h2>Data tahun lalu</h2>`
+  + card("Lolos lewat pilihan ke berapa?", hbar([["Pilihan 1", 91.4, "91%"], ["Pilihan 2", 8.6, "9%"]], 100) + "<p>Dari yang lolos di PTN akademik, SNBP 2026.</p>")
+  + card("Tingkat diterima menurut peringkat di sekolah", rankChart + "<p>Sumbu bawah: kelompok peringkat teratas (%). Angka atas: persen pendaftar yang diterima, SNBP 2025. Bukan peluang pribadimu.</p>")
+  + card("Dari eligible sampai lolos, SNBP 2026", hbar([["Eligible", 987248, "987.248"], ["Mendaftar", 806242, "806.242"], ["Lolos akademik", 155543, "155.543"], ["Lolos vokasi", 23438, "23.438"]], 987248))
   + `<h2>Pertanyaan seputar SNBP</h2>${faq}<p class="info-src">Diperbarui 25 Desember 2026. Selalu cek <a href="https://snpmb.id" target="_blank" rel="noopener">snpmb.id</a> untuk ketentuan resmi.</p>`;
 document.getElementById("tab-home").append(box);
 })();
