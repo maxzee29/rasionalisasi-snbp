@@ -178,7 +178,9 @@ addEventListener("DOMContentLoaded", () => {
     profil: { title: "Lengkapi data diri", done: () => { const p = window.snbpProfile.get(); return !!(p.name && p.school); },
       go: () => { $("profileBtn").click(); /* app.js menutup <details> ini tiap dialog dibuka, jadi buka sesudahnya */
         setTimeout(() => { const d = document.querySelector("#profileDlg details"); d.open = true; d.scrollIntoView({ block: "start" }); }, 30); } },
-    rapor: { title: "Isi nilai rapor Sem 1–5", done: () => $("demoBadge").hidden, go: () => goTab("tabel") },
+    rapor: { title: "Isi nilai rapor Sem 1–5", done: () => $("demoBadge").hidden,
+      // belum diisi: langsung ke halaman input per semester
+      go: () => { goTab("tabel"); if (!STEPS.rapor.done()) $("raporWizardBtn").click(); } },
     prodi: { title: "Pilih prodi tujuan", done: () => $("targetEmpty").hidden,
       go: () => { goTab("home"); const d = document.querySelector("#tab-home details.fold"); d.open = true; reveal(d.closest(".card")); } },
     tka: { title: "Lengkapi 5 nilai TKA", done: () => $("tkaStatus").textContent.startsWith("5/"),
