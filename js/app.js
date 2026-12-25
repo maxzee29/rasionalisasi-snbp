@@ -79,7 +79,25 @@ const CHECKLIST_ITEMS = [
 
 const copyDemo = () => JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
 // Bersihkan data tersimpan/impor: hanya nama mapel yang dikenal dan angka 0-100
+const cleanName = t => String(t || "").replace(/[<>&"'`]/g, "").trim().slice(0, 40);
+function customSubject(name) {
+  return { name, support: false, mask: "11111", s: [null, null, null, null, null], custom: true };
+}
+// kembalikan pesan galat, atau "" kalau mapel berhasil ditambahkan
+function addSubject(raw) {
+  const name = cleanName(raw);
+  if (!name) return "Tulis nama mata pelajarannya.";
+  if (subjects.some(x => x.name.toLowerCase() === name.toLowerCase())) return "Mata pelajaran itu sudah ada.";
+  subjects.push(customSubject(name));
+  return "";
+}
 function cleanSubjects(saved) {
+  const extra = (Array.isArray(saved) ? saved : []).filter(x => x && x.custom && cleanName(x.name)).map(x => {
+    const d = customSubject(cleanName(x.name));
+    d.s = d.s.map((_, i) => { const v = Array.isArray(x.s) ? x.s[i] : null; return v === null || v === undefined || v === "" || isNaN(v) ? null : Math.min(100, Math.max(0, Number(v))); });
+    if (/^[01]{5}$/.test(x.mask)) d.mask = x.mask;
+    return d;
+  });
   return copyDemo().map(d => {
     const hit = Array.isArray(saved) && saved.find(x => x && x.name === d.name);
     d.s = [0, 1, 2, 3, 4].map(i => {
@@ -88,7 +106,7 @@ function cleanSubjects(saved) {
     });
     if (hit && /^[01]{5}$/.test(hit.mask)) d.mask = hit.mask;
     return d;
-  });
+  }).concat(extra);
 }
 const savedSubjects = loadJSON("snbp_subjects_v9", null);
 let isEdited = store.get("snbp_edited_v9") === "true" && Array.isArray(savedSubjects);  // false = data contoh
@@ -894,6 +912,7 @@ function updateRasioUI() {
     const t = document.getElementById("heroPillName" + i);
     if (t) t.textContent = pillText(q);
     setLogoBox(document.getElementById("heroPillLogo" + i), q);
+    setLogoBox(document.getElementById("pdLogo" + i), q);
     // aksen kartu mengikuti warna khas kampus
     const warna = CAMPUS_COLORS[logoIdx(q)];
     const pill = document.getElementById("heroPillLogo" + i).closest(".target-pill");
@@ -1179,6 +1198,7 @@ function applyProfile() {
   $("headerSchool").textContent = school || "Lengkapi profilmu"; $("headerSchool").title = school;
   $("heroSchool").textContent = school ? school + (akred ? " \u2022 Akreditasi " + akred : "") : "Sekolah belum diisi";
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => Array.from(w)[0]).join("").toUpperCase();
+  $("pdName").textContent = name || "Calon Mahasiswa"; $("pdAva").textContent = initials || "?";
   if (initials) $("profileBtn").textContent = initials; else $("profileBtn").innerHTML = USER_ICON;
   $("profileBtn").setAttribute("aria-label", name ? "Buka profil " + name : "Buka profil");
 }
@@ -1913,8 +1933,8 @@ syncDash();
     $("rwSems").innerHTML = [0, 1, 2, 3, 4].map(i => `<button type="button" data-sem="${i}" aria-pressed="${i === sem}" aria-label="Semester ${i + 1}">Sem ${i + 1}</button>`).join("");
     $("rwList").innerHTML = subjects.map((sub, r) => {
       const on = isOn(sub, sem), v = sub.s[sem];
-      return `<div class="card"><div><span class="rw-name">${sub.name}</span><label class="rw-switch"><input type="checkbox" data-row="${r}" ${on ? "checked" : ""} aria-label="${sub.name} masuk rapor">Masuk rapor</label></div><input class="rw-score" type="number" inputmode="decimal" min="0" max="100" placeholder="–" data-row="${r}" value="${v === null ? "" : v}" ${on ? "" : "disabled"} aria-label="Nilai ${sub.name} semester ${sem + 1}"></div>`;
-    }).join("");
+      return `<div class="card"><div><span class="rw-name">${sub.name}</span><label class="rw-switch"><input type="checkbox" data-row="${r}" ${on ? "checked" : ""} aria-label="${sub.name} masuk rapor">Masuk rapor</label>${sub.custom ? `<button type="button" class="rw-del" data-del="${r}">Hapus mapel</button>` : ""}</div><input class="rw-score" type="number" inputmode="decimal" min="0" max="100" placeholder="–" data-row="${r}" value="${v === null ? "" : v}" ${on ? "" : "disabled"} aria-label="Nilai ${sub.name} semester ${sem + 1}"></div>`;
+    }).join("") + '<div class="card rw-add"><input type="text" id="rwNewName" maxlength="40" placeholder="Mapel belum ada? Tulis namanya" aria-label="Nama mata pelajaran baru"><button type="button" class="btn btn-primary" data-add>Tambah</button></div>';
     $("rwNext").textContent = sem < 4 ? `Lanjut Semester ${sem + 2} →` : "Lihat Hasil →";
   }
   function openWizard(n) {
@@ -1937,6 +1957,14 @@ syncDash();
     const b = e.target.closest("button");
     if (b) { sem = Number(b.dataset.sem); renderWizard(); $("rwSems").children[sem].focus({ preventScroll: true }); }
   });
+  $("rwList").addEventListener("click", e => {
+    const del = e.target.closest("[data-del]");
+    if (del) { if (!confirm("Hapus mapel ini beserta nilainya di semua semester?")) return; subjects.splice(+del.dataset.del, 1); }
+    else if (e.target.closest("[data-add]")) { const err = addSubject($("rwNewName").value); if (err) { $("rwMsg").textContent = err; return; } }
+    else return;
+    if (isEdited) { saveSubjects(false); redraw(); }
+    renderWizard();
+  });
   $("rwList").addEventListener("input", e => {
     const t = e.target;
     if (!t.classList.contains("rw-score")) return;
@@ -1947,6 +1975,7 @@ syncDash();
   });
   $("rwList").addEventListener("change", e => {
     const t = e.target, sub = subjects[t.dataset.row];
+    if (!sub) return;
     const box = t.closest(".card").querySelector(".rw-score");
     if (t === box) { box.value = sub.s[sem] === null ? "" : sub.s[sem]; return; }
     const key = sub.name + sem;
@@ -2218,7 +2247,7 @@ async function drawSummary() {
   const cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const g = cv.getContext("2d");
-  const font = (w, s) => g.font = `${w} ${s}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  const font = (w, s) => g.font = `${w} ${s}px "Rubik", system-ui, sans-serif`;
   const box = (x, y, w, h, fill) => { g.fillStyle = fill; g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, 28); else g.rect(x, y, w, h); g.fill(); };
   const text = (t, x, y, color, max) => {
     t = String(t);

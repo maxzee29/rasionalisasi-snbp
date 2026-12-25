@@ -30,7 +30,7 @@ const persist = () => store.set(KEY, JSON.stringify(d));
 function load() {
   d = Object.assign({ prov: "", sem: "", punya: "", jenis: "", list: [], picks: [], camp: [] }, loadJSON(KEY, {}));
   const p = window.snbpProfile.get();
-  d.name = p.name || ""; d.akred = p.akred || d.akred || "";
+  d.name = p.name || ""; d.school = p.school || ""; d.akred = p.akred || d.akred || "";
   if (!d.picks.length && store.get("snbp_onboarded_v1") === "true")
     d.picks = rasioData.map(x => x.preset).filter(id => window.snbpTarget.db().some(y => y.id === id));
 }
@@ -51,7 +51,7 @@ function body() {
   if (n === 2 && !sub) return `<p>Apakah kamu pernah mendapatkan sertifikat? Jika pernah, pilih pilihan 'punya prestasi', dan jika tidak pilih pilihan 'tidak punya prestasi'.</p>${radio("punya", "ya", "Punya Prestasi")}${radio("punya", "tidak", "Tidak Punya Prestasi")}`;
   if (n === 2) return (d.list.length ? d.list.map((x, i) => `<div class="wz-card"><span>${esc(x.nama)}<small>${esc([x.juara, x.tingkat, x.tahun].filter(Boolean).join(" · "))}</small></span><span><button type="button" data-act="pres" data-arg="${i}" aria-label="Edit">✎</button><button type="button" data-act="del" data-arg="${i}" aria-label="Hapus">×</button></span></div>`).join("")
     : `${BOX}<h3>Belum ada prestasi</h3><p>Tambahkan 3 prestasi terbaik yang kamu miliki dengan klik tombol tambah prestasi.</p>`) + (d.list.length < 3 ? '<button type="button" class="wz-btn wz-mid" data-act="pres">+ Tambah Prestasi</button>' : "");
-  if (n === 3) return `<p>Pilihlah jenis sekolah kamu saat ini</p>${radio("jenis", "SMA", "SMA")}${radio("jenis", "SMK", "SMK")}${radio("jenis", "MA", "ALIYAH/PESANTREN")}`;
+  if (n === 3) return `<p>Pilihlah jenis sekolah kamu saat ini</p>${radio("jenis", "SMA", "SMA")}${radio("jenis", "SMK", "SMK")}${radio("jenis", "MA", "ALIYAH/PESANTREN")}${d.jenis ? `<label class="wz-field"><span class="cp-label">Nama sekolah (opsional)</span><input class="wz-input" id="wzSchool" maxlength="60" placeholder="Contoh: SMAN 1 Bandung" value="${esc(d.school)}"></label>` : ""}`;
   if (n === 4) {
     const sems = [0, 1, 2, 3, 4].filter(filled);
     return (sems.length || hasTka() ? "" : `${BOX}<h3>Belum Ada Nilai</h3>`) + `<p>Lengkapi semua nilai <strong>Tes Kemampuan Akademik (jika ada) dan Rapor</strong> kamu dari semester 1 hingga semester 5</p>`
@@ -129,12 +129,17 @@ function tkaSheet() {
 function raporSheet(i) {
   const base = isEdited ? subjects : copyDemo();
   const rows = base.map((s, j) => [s, j]).filter(r => r[0].mask[i] === "1");
-  openSheet("Nilai Semester " + (i + 1), rows.map(([s, j]) => field("wzR" + j, esc(s.name), isEdited && s.s[i] !== null ? s.s[i] : "", 'inputmode="decimal" maxlength="5"')).join(""), () => {
+  openSheet("Nilai Semester " + (i + 1), rows.map(([s, j]) => field("wzR" + j, esc(s.name), isEdited && s.s[i] !== null ? s.s[i] : "", 'inputmode="decimal" maxlength="5"')).join("")
+    + field("wzNew", "Mapel lain yang belum ada (opsional)", "", 'maxlength="40"') + field("wzNewV", "Nilai mapel lain", "", 'inputmode="decimal" maxlength="5"'), () => {
     const vals = rows.map(([, j]) => { const t = read("wzR" + j).replace(",", "."); return t === "" ? null : Number(t); });
     if (vals.some(v => v !== null && !(v >= 0 && v <= 100))) return "Nilai harus angka 0 sampai 100.";
-    if (!isEdited && vals.every(v => v === null)) return "Isi minimal satu nilai.";
+    const name = read("wzNew"), t = read("wzNewV").replace(",", "."), nv = Number(t);
+    if ((name || t) && !(name && t && nv >= 0 && nv <= 100)) return "Isi nama mapel lain beserta nilainya (0 sampai 100).";
+    if (name && base.some(s => s.name.toLowerCase() === cleanName(name).toLowerCase())) return "Mata pelajaran itu sudah ada.";
+    if (!isEdited && !name && vals.every(v => v === null)) return "Isi minimal satu nilai.";
     if (!isEdited) { subjects = copyDemo(); subjects.forEach(s => s.s = [null, null, null, null, null]); }
     rows.forEach(([, j], k) => subjects[j].s[i] = vals[k]);
+    if (name) { const err = addSubject(name); if (err) return err; subjects[subjects.length - 1].s[i] = nv; }
     saveSubjects(false); updateKPIs(); renderTable(); renderCharts(); window.refreshAll();
   });
 }
@@ -144,7 +149,7 @@ function pickSemester() {
 }
 function close(finished) {
   persist(); store.set(DONE, "true"); store.set("snbp_onboarded_v1", "true");
-  const p = { name: d.name };
+  const p = { name: d.name, school: d.school };
   if (d.akred) p.akred = d.akred === "-" ? "" : d.akred;
   window.snbpProfile.set(p);
   if (finished) { window.snbpTarget.apply(d.picks); window.refreshAll(); switchTab("home"); }
@@ -181,8 +186,8 @@ dlg.addEventListener("click", e => {
   else if (a === "tka") tkaSheet();
   else if (a === "rapor") { if (i === null) pickSemester(); else raporSheet(i); }
 });
-dlg.addEventListener("change", e => { const k = e.target.dataset.radio; if (k) { d[k] = e.target.value; persist(); dlg.querySelector('[data-act="next"]').disabled = !ready(); } });
-dlg.addEventListener("input", e => { if (e.target.id === "wzName") d.name = e.target.value.trim(); });
+dlg.addEventListener("change", e => { const k = e.target.dataset.radio; if (k) { d[k] = e.target.value; persist(); if (k === "jenis") redraw(); else dlg.querySelector('[data-act="next"]').disabled = !ready(); } });
+dlg.addEventListener("input", e => { if (e.target.id === "wzName") d.name = e.target.value.trim(); if (e.target.id === "wzSchool") d.school = e.target.value.trim(); });
 dlg.addEventListener("cancel", e => { e.preventDefault(); close(false); });
 
 $("profRedo").addEventListener("click", () => { $("profileDlg").close(); open(); });

@@ -1,6 +1,6 @@
 /* base.css: variabel (:root), tema light/dark, accent color, tipografi, reset */
   :root {
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Rubik', system-ui, -apple-system, sans-serif;
     --bg: #f3f6f3;
     --bg-card: #ffffff;
     --bg-input: #eff4ef;
