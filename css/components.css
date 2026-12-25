@@ -1649,3 +1649,18 @@ body{padding-bottom:0}
 .wz-err{color:var(--danger);font-size:13px}
 .wz-prodi{display:flex;gap:12px;align-items:center}
 .wz-prodi[hidden]{display:none}
+.wz-later{display:block;margin:8px auto 0;min-height:44px;padding:0 20px;border:0;background:none;color:var(--primary);font:700 15px var(--font-sans);text-decoration:underline;cursor:pointer}
+
+/* ===== Ringkasan visual ===== */
+.sv-demo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--warning-soft);color:#713f12;font-size:.8rem;font-weight:700}
+.sv-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sv-card{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:14px 10px;border-radius:var(--radius-md);background:var(--primary-soft);text-align:center;overflow-wrap:anywhere;font-size:.82rem}
+.sv-card small{color:var(--text-muted)}
+.sv-ring{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--primary) calc(var(--p)*1%),var(--border) 0);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sv-ring b{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--bg-card);font-size:1.15rem}
+.sv-trend{margin:0 0 12px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md)}
+.sv-trend figcaption{font-size:.8rem;font-weight:800;color:var(--primary)}
+.sv-bars{display:flex;align-items:flex-end;gap:8px;margin-top:10px;text-align:center;font-size:.72rem}
+.sv-bars>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sv-bars i{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--primary);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sv-bars span{color:var(--text-muted)}

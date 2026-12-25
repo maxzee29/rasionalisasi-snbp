@@ -55,7 +55,8 @@ function body() {
   if (n === 4) {
     const sems = [0, 1, 2, 3, 4].filter(filled);
     return (sems.length || hasTka() ? "" : `${BOX}<h3>Belum Ada Nilai</h3>`) + `<p>Lengkapi semua nilai <strong>Tes Kemampuan Akademik (jika ada) dan Rapor</strong> kamu dari semester 1 hingga semester 5</p>`
-      + action("Tes Kemampuan Akademik", "tka", hasTka()) + action("Nilai Rapor", "rapor", false) + sems.map(i => action("Semester " + (i + 1), "rapor", true, i)).join("");
+      + action("Tes Kemampuan Akademik", "tka", hasTka()) + action("Nilai Rapor", "rapor", false) + sems.map(i => action("Semester " + (i + 1), "rapor", true, i)).join("")
+      + (sems.length ? "" : '<button type="button" class="wz-later" data-act="later">Isi nanti</button>');
   }
   const db = window.snbpTarget.db();
   return `<p>Pilih 2 program studi dari PTN impianmu. Kamu bisa memilih program studi yang berbeda dengan jurusanmu di sekolah. Nilaimu akan dikonversi sesuai program studi pilihanmu.</p>`
@@ -67,7 +68,7 @@ const logos = root => root.querySelectorAll("[data-logo]").forEach(e => paintLog
 const C = 2 * Math.PI * 34;
 function render(focus) {
   const slide = n !== prevN;
-  dlg.innerHTML = `<header><button type="button" data-act="close" aria-label="${n ? "Tutup" : "Kembali"}">${n ? "×" : "‹"}</button><h1>Analisis SNBP</h1></header>
+  dlg.innerHTML = `<header>${n ? '<button type="button" data-act="close" aria-label="Tutup">×</button>' : "<span></span>"}<h1>Analisis SNBP</h1></header>
     <main class="${slide ? "wz-slide" : ""}">${n ? `<div class="wz-head"><div class="wz-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="wz-arc" cx="40" cy="40" r="34" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - Math.max(prevN, 0) / 5)}"/></svg><b>${n}/5</b></div><h2 tabindex="-1">${TITLES[n - 1]}</h2></div>` : ""}${body()}</main>
     <footer>${n ? '<button type="button" class="wz-btn soft" data-act="back">Kembali</button>' : ""}<button type="button" class="wz-btn" data-act="next"${ready() ? "" : " disabled"}>${n === 0 ? "Mulai Pengisian" : n === 5 ? "Lihat Hasil" : "Lanjut"}</button></footer>`;
   logos(dlg);
@@ -172,6 +173,7 @@ dlg.addEventListener("click", e => {
   if (a === "close") close(false);
   else if (a === "back") { if (n === 3 && d.punya === "ya") go(2, true); else if (sub) go(2); else go(n - 1); }
   else if (a === "next") { if (n === 5) close(true); else if (n === 2 && !sub && d.punya === "ya") go(2, true); else go(n + 1); }
+  else if (a === "later") go(5);
   else if (a === "pres") presSheet(i);
   else if (a === "del") { d.list.splice(i, 1); persist(); redraw(); }
   else if (a === "unpick") { d.picks.splice(i, 1); persist(); redraw(); }

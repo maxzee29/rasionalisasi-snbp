@@ -1221,8 +1221,23 @@ function getSummary() {
   return S;
 }
 function renderSummary() {
-  $("sumBody").innerHTML = getSummary().map(s => `<div class="sum-sec"><h4>${esc(s.t)}</h4>${s.rows.map(r => `<div class="sum-row"><span>${esc(r[0])}</span><strong class="${r[2] ? "badge " + r[2] : ""}">${esc(r[1])}</strong></div>`).join("")}</div>`).join("");
+  queueMicrotask(() => $("sumBody").querySelectorAll("[data-sumlogo]").forEach(e => paintLogo(e, e.dataset.sumlogo, CAMPUS_MAP[e.dataset.sumlogo].short)));
+  $("sumBody").innerHTML = summaryVisual() + getSummary().map(s => `<div class="sum-sec"><h4>${esc(s.t)}</h4>${s.rows.map(r => `<div class="sum-row"><span>${esc(r[0])}</span><strong class="${r[2] ? "badge " + r[2] : ""}">${esc(r[1])}</strong></div>`).join("")}</div>`).join("");
 }
+// Bagian visual ringkasan: peluang tiap pilihan + tren rata-rata rapor
+function summaryVisual() {
+  const sem = getAcademicCtx().semAvgs;
+  const cards = rasioData.map((p, i) => {
+    const pct = calcPct(p), x = PRODI_DB.find(d => d.id === p.preset);
+    const c = x ? x.c : Object.keys(CAMPUS_MAP).find(k => CAMPUS_MAP[k].uni === p.uni);
+    const logo = c ? `<i class="cp-logo" data-sumlogo="${c}"></i>` : "";
+    return `<div class="sv-card"><div class="sv-ring" style="--p:${Number(pct) || 0}"><b>${pct}%</b></div>${logo}<strong>${esc(dispName(p))}</strong><small>Pilihan ${i + 1}, peluang ${esc(pctLabel(pct).lbl.toLowerCase())}</small></div>`;
+  }).join("");
+  const bars = sem.map((v, i) => `<div><b>${v > 0 ? fmt(v) : "–"}</b><i style="height:${v > 0 ? Math.max(8, (v - 60) * 2) : 4}px"></i><span>Smt ${i + 1}</span></div>`).join("");
+  const demo = isEdited ? "" : '<div class="sv-demo"><span>Ini masih data contoh, bukan nilaimu.</span><button type="button" class="btn no-print" data-sumfill>Isi nilaiku</button></div>';
+  return `${demo}<div class="sv-cards">${cards}</div><figure class="sv-trend"><figcaption>Rata-rata rapor per semester</figcaption><div class="sv-bars">${bars}</div></figure>`;
+}
+$("sumBody").addEventListener("click", e => { if (e.target.closest("[data-sumfill]")) switchTab("tabel"); });
 $("sumPrintBtn").addEventListener("click", () => {
   renderSummary(); document.body.classList.add("print-summary");
   const off = () => { document.body.classList.remove("print-summary"); window.removeEventListener("afterprint", off); };
