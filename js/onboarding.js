@@ -109,7 +109,7 @@ function presSheet(i) {
   });
 }
 function tkaSheet() {
-  const pil = Array.from($("tkaSel3").options).filter(o => o.value).map(o => [o.value, o.text]);
+  const pil = Array.from($("tkaSel3").options).filter(o => o.value).map(o => [o.value, o.label]);
   LISTS.p3 = LISTS.p4 = pil;
   const names = ["Bahasa Indonesia", "Matematika", "Bahasa Inggris"];
   openSheet("Tes Kemampuan Akademik", [0, 1, 2, 3, 4].map(i => (i < 3 ? "" : drop("p" + i, "Mapel pilihan " + (i - 2), $("tkaSel" + i).value)) + field("wzT" + i, (i < 3 ? names[i] : "Skor mapel pilihan " + (i - 2)) + " (200–800)", $("tka" + i).value, 'inputmode="decimal" maxlength="6"')).join(""), () => {
