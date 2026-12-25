@@ -28,7 +28,7 @@ document.body.append(dlg, sheet);
 let d, n = 0, sub = false, prevN = -1;
 const persist = () => store.set(KEY, JSON.stringify(d));
 function load() {
-  d = Object.assign({ prov: "", sem: "", punya: "", jenis: "", list: [], picks: [] }, loadJSON(KEY, {}));
+  d = Object.assign({ prov: "", sem: "", punya: "", jenis: "", list: [], picks: [], camp: [] }, loadJSON(KEY, {}));
   const p = window.snbpProfile.get();
   d.name = p.name || ""; d.akred = p.akred || d.akred || "";
   if (!d.picks.length && store.get("snbp_onboarded_v1") === "true")
@@ -36,7 +36,7 @@ function load() {
 }
 const filled = i => isEdited && subjects.some(s => s.s[i] !== null);
 const hasTka = () => [0, 1, 2, 3, 4].some(i => $("tka" + i).value.trim());
-const ready = () => [true, d.akred && d.prov && d.sem, sub ? d.list.length : d.punya, d.jenis, [0, 1, 2, 3, 4].some(filled), d.picks.length][n];
+const ready = () => [true, d.akred && d.prov && d.sem, sub ? d.list.length : d.punya, d.jenis, [0, 1, 2, 3, 4].some(filled), d.picks[0]][n];
 
 const drop = (key, label, val) => `<div class="wz-field"><span class="cp-label">${label}</span><button type="button" class="cp-trigger wz-dd" data-dd="${key}" aria-expanded="false"><span class="cp-text"><strong>${esc((LISTS[key].find(o => o[0] === val) || [0, "Pilih"])[1])}</strong></span><span aria-hidden="true">▾</span></button><div class="wz-menu" role="listbox" hidden>${LISTS[key].map(o => `<button type="button" class="cp-opt" role="option" aria-selected="${o[0] === val}" data-set="${key}" data-val="${esc(o[0])}">${esc(o[1])}</button>`).join("")}</div></div>`;
 const radio = (key, val, label) => `<label class="wz-radio"><input type="radio" name="wz-${key}" data-radio="${key}" value="${val}"${d[key] === val ? " checked" : ""}><span>${label}</span></label>`;
@@ -58,10 +58,19 @@ function body() {
       + action("Tes Kemampuan Akademik", "tka", hasTka()) + action("Nilai Rapor", "rapor", false) + sems.map(i => action("Semester " + (i + 1), "rapor", true, i)).join("")
       + (sems.length ? "" : '<button type="button" class="wz-later" data-act="later">Isi nanti</button>');
   }
-  const db = window.snbpTarget.db();
+  const trig = (id, label) => `<div class="cp-field"><span class="cp-label">${label}</span><button type="button" class="cp-trigger" id="${id}" aria-haspopup="dialog" aria-expanded="false" aria-controls="cpDlg"><span class="cp-logo" aria-hidden="true"></span><span class="cp-text"><strong></strong><small></small></span><svg class="icon cp-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button></div>`;
   return `<p>Pilih 2 program studi dari PTN impianmu. Kamu bisa memilih program studi yang berbeda dengan jurusanmu di sekolah. Nilaimu akan dikonversi sesuai program studi pilihanmu.</p>`
-    + d.picks.map((id, i) => { const x = db.find(y => y.id === id); return x ? `<div class="wz-card"><i class="cp-logo" data-logo="${x.c}"></i><span>${esc(x.name)}<small>Pilihan ${i + 1} · ${esc(CAMPUS_MAP[x.c].short)}</small></span><button type="button" data-act="unpick" data-arg="${i}" aria-label="Hapus">×</button></div>` : ""; }).join("")
-    + (d.picks.length < 2 ? '<button type="button" class="wz-btn soft wz-mid" data-act="prodi">+ Program Studi</button>' : "");
+    + [0, 1].map(i => `<div class="wz-target"><h3>${i ? "Pilihan 2 (opsional)" : "Pilihan 1 (utama)"}</h3>${trig("wzC" + i, "Universitas")}${trig("wzP" + i, "Fakultas / Prodi")}</div>`).join("");
+}
+function targets() {
+  if (n !== 5) return;
+  const db = window.snbpTarget.db();
+  [0, 1].forEach(i => {
+    const hit = db.find(x => x.id === d.picks[i]);
+    if (hit) d.camp[i] = hit.c;
+    window.snbpPicker.campus("wzC" + i, () => d.camp[i] || "", k => { if (k !== d.camp[i]) { d.camp[i] = k; d.picks[i] = ""; } persist(); redraw(); });
+    window.snbpPicker.prodi("wzP" + i, d.camp[i], () => d.picks[i] || "", d.picks[1 - i], k => { d.picks[i] = k; persist(); redraw(); });
+  });
 }
 const logos = root => root.querySelectorAll("[data-logo]").forEach(e => paintLogo(e, e.dataset.logo, CAMPUS_MAP[e.dataset.logo].short));
 
@@ -71,7 +80,7 @@ function render(focus) {
   dlg.innerHTML = `<header>${n ? '<button type="button" data-act="close" aria-label="Tutup">×</button>' : "<span></span>"}<h1>Analisis SNBP</h1></header>
     <main class="${slide ? "wz-slide" : ""}">${n ? `<div class="wz-head"><div class="wz-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="wz-arc" cx="40" cy="40" r="34" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - Math.max(prevN, 0) / 5)}"/></svg><b>${n}/5</b></div><h2 tabindex="-1">${TITLES[n - 1]}</h2></div>` : ""}${body()}</main>
     <footer>${n ? '<button type="button" class="wz-btn soft" data-act="back">Kembali</button>' : ""}<button type="button" class="wz-btn" data-act="next"${ready() ? "" : " disabled"}>${n === 0 ? "Mulai Pengisian" : n === 5 ? "Lihat Hasil" : "Lanjut"}</button></footer>`;
-  logos(dlg);
+  logos(dlg); targets();
   const arc = dlg.querySelector(".wz-arc");
   if (arc) { arc.getBoundingClientRect(); arc.style.strokeDashoffset = C * (1 - n / 5); }
   prevN = n;
@@ -133,13 +142,6 @@ function pickSemester() {
   openSheet("Pilih Semester", [0, 1, 2, 3, 4].map(i => `<button type="button" class="cp-opt" data-s="${i}">Semester ${i + 1}${filled(i) ? " ✓" : ""}</button>`).join(""));
   sheet.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { sheet.close(); raporSheet(+b.dataset.s); });
 }
-function prodiSheet() {
-  const items = window.snbpTarget.db().filter(x => !d.picks.includes(x.id));
-  openSheet("Cari PTN & Prodi", `<input class="wz-input" type="search" id="wzQ" placeholder="Cari kampus atau jurusan..." aria-label="Cari kampus atau jurusan">` + items.map(x => `<button type="button" class="cp-opt wz-prodi" data-id="${esc(x.id)}" data-q="${esc((x.name + " " + CAMPUS_MAP[x.c].short + " " + CAMPUS_MAP[x.c].uni).toLowerCase())}"><i class="cp-logo" data-logo="${x.c}"></i><span>${esc(x.name)}<small>${esc(CAMPUS_MAP[x.c].short)} · DT ${x.dt} · peminat ${x.peminat}${x.src === 2 ? " · perkiraan" : ""}</small></span></button>`).join(""));
-  $("wzQ").oninput = e => { const w = e.target.value.toLowerCase().split(/\s+/); sheet.querySelectorAll("[data-id]").forEach(b => b.hidden = !w.every(k => b.dataset.q.includes(k))); };
-  sheet.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { d.picks.push(b.dataset.id); persist(); sheet.close(); redraw(); });
-}
-
 function close(finished) {
   persist(); store.set(DONE, "true"); store.set("snbp_onboarded_v1", "true");
   const p = { name: d.name };
@@ -176,10 +178,8 @@ dlg.addEventListener("click", e => {
   else if (a === "later") go(5);
   else if (a === "pres") presSheet(i);
   else if (a === "del") { d.list.splice(i, 1); persist(); redraw(); }
-  else if (a === "unpick") { d.picks.splice(i, 1); persist(); redraw(); }
   else if (a === "tka") tkaSheet();
   else if (a === "rapor") { if (i === null) pickSemester(); else raporSheet(i); }
-  else if (a === "prodi") prodiSheet();
 });
 dlg.addEventListener("change", e => { const k = e.target.dataset.radio; if (k) { d[k] = e.target.value; persist(); dlg.querySelector('[data-act="next"]').disabled = !ready(); } });
 dlg.addEventListener("input", e => { if (e.target.id === "wzName") d.name = e.target.value.trim(); });

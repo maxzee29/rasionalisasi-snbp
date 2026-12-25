@@ -1737,6 +1737,12 @@ window.obTarget = {
   reset: () => pick.forEach((x, i) => { const hit = db().find(d => d.id === (rasioData[i] || {}).preset); x.c = hit ? hit.c : ""; x.p = hit ? hit.id : ""; })
 };
 
+// dipakai wizard (onboarding.js): picker Universitas & Prodi yang sama
+window.snbpPicker = {
+  campus: (id, value, pick) => makeField({ id, title: "Pilih Universitas", ph: "Cari kampus atau kota...", short: true, empty: "Pilih universitas", items: campusItems, value, pick }).sync(),
+  prodi: (id, campusKey, value, skip, pick) => makeField({ id, title: "Pilih Fakultas / Prodi", ph: "Cari fakultas atau prodi...", empty: "Pilih prodi", items: () => prodiItems(campusKey).filter(i => i.key !== skip), logo: () => campusKey, value, pick }).sync()
+};
+
 select.addEventListener("ui-sync", syncDash);
 select.addEventListener("change", syncDash);
 prodiSel.addEventListener("change", prodi.sync);
