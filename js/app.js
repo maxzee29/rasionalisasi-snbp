@@ -1565,13 +1565,31 @@ $("profWipe").addEventListener("click", () => {
   function render() {
     const now = new Date(); now.setHours(0, 0, 0, 0);
     const left = x => Math.round((day(x) - now) / 864e5);
-    const rows = J.map(([n, a, b, who]) => {
+    const items = J.map(([n, a, b, who], i) => {
       const st = left(b) < 0 ? "done" : left(a) <= 0 ? "now" : "next";
       const tag = st === "done" ? "Selesai" : st === "now" ? (left(b) ? "Sisa " + left(b) + " hari" : "Hari ini") : left(a) + " hari lagi";
-      return `<li class="${st}"><div><strong>${n}</strong><span>${a === b ? tgl(a, 1) : tgl(a) + " – " + tgl(b, 1)} · ${who}</span></div><em>${tag}</em></li>`;
-    }).join("");
-    document.getElementById("jadwalCard").innerHTML = `<div class="card-title">Jadwal SNBP 2027</div><div class="card-sub">Hitung mundur mengikuti tanggal di HP-mu.</div><ol class="jadwal">${rows}</ol>`;
+      return { n, a, b, who, st, tag, i, date: a === b ? tgl(a, 1) : tgl(a) + " – " + tgl(b, 1) };
+    });
+    const nx = items.find(x => x.st !== "done"), done = items.filter(x => x.st === "done").length;
+    const num = nx ? Math.max(0, left(nx.st === "now" ? nx.b : nx.a)) : 0;
+    const rows = items.map(x => `<li class="${x.st}${x === nx ? " focus" : ""}"><i aria-hidden="true">${icon(ICONS[x.i])}</i><div class="jv-item"><strong>${x.n}</strong><span>${x.date}</span><div><small class="${x.who === "Kamu" ? "me" : ""}">${x.who}</small><em>${x.tag}</em></div></div></li>`).join("");
+    document.getElementById("jadwalCard").innerHTML = `<div class="jv-hero"><span class="jv-logo">${EMBLEM}<img src="assets/brand/snpmb.png" alt="Logo SNPMB" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></span><div><div class="card-title">Jadwal SNBP 2027</div><p>Hitung mundur mengikuti tanggal di HP-mu. Situs ini bukan situs resmi SNPMB.</p></div></div>`
+      + (nx ? `<div class="jv-next"><div><b>${num || "Hari"}</b><span>${num ? (nx.st === "now" ? "hari tersisa" : "hari lagi") : "ini"}</span></div><p><small>${nx.st === "now" ? "Sedang berlangsung" : "Agenda terdekat"}</small><strong>${nx.n}</strong>${nx.date}</p></div>` : "")
+      + `<div class="jv-progress"><i style="width:${done / items.length * 100}%"></i></div><p class="jv-count">${done} dari ${items.length} agenda selesai</p><ol class="jv">${rows}</ol><button type="button" class="btn btn-primary jv-ics" data-ics>${icon(ICONS[0])} Simpan jadwalku ke kalender</button>`;
   }
+  const icon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const ICONS = ["M4 5h16v16H4zM4 10h16M8 3v4M16 3v4", "M4 21V4h13l-2 4 2 4H4", "M4 21h16M6 21V8l6-5 6 5v13M10 21v-6h4v6", "M4 20h4L19 9l-4-4L4 16zM13 7l4 4", "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6", "M21 3L3 11l7 3 3 7zM10 14l5-5", "M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 3 2 5 4 5M16 6h4c0 3-2 5-4 5M12 14v4M8 21h8"];
+  // emblem buatan sendiri (bukan logo resmi SNPMB)
+  const EMBLEM = '<svg class="jv-emblem" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#fff"/><circle cx="40" cy="40" r="33" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/><path d="M40 17l23 10-23 10-23-10z" fill="currentColor"/><path d="M28 34v7c7 5 17 5 24 0v-7l-12 5z" fill="currentColor" opacity=".7"/><text x="40" y="62" text-anchor="middle" font-size="15" font-weight="800" font-family="Rubik,sans-serif" fill="currentColor">SNBP</text></svg>';
+  document.getElementById("jadwalCard").addEventListener("click", e => {
+    if (!e.target.closest("[data-ics]")) return;
+    const d = x => x.replace(/-/g, ""), plus = x => { const t = day(x); t.setDate(t.getDate() + 1); return `${t.getFullYear()}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}`; };
+    const ev = J.filter(j => j[3] === "Kamu").map(([n, a, b], i) => ["BEGIN:VEVENT", `UID:snbp2027-${i}@rasionalisasi`, "DTSTAMP:20261225T000000Z", `DTSTART;VALUE=DATE:${d(a)}`, `DTEND;VALUE=DATE:${plus(b)}`, `SUMMARY:${n}`, "END:VEVENT"].join("\r\n"));
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Rasionalisasi SNBP//ID", ...ev, "END:VCALENDAR"].join("\r\n")], { type: "text/calendar" }));
+    link.download = "jadwal-snbp-2027.ics"; link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  });
   render();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
 })();
