@@ -1747,14 +1747,14 @@ body{padding-bottom:0}
 .sh-grip{position:absolute;top:2px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:var(--border)}
 .sh-head h3{margin:0;font-size:17px;text-align:center;outline:none}
 .sh-head button{position:absolute;right:-8px;top:13px;width:44px;height:44px;border:0;background:none;color:var(--text);font-size:30px;font-weight:300;cursor:pointer}
-.sh .wz-sheet-body{flex:1;min-height:0;padding:0}
+.sh .wz-sheet-body{flex:1;min-height:0;padding:0 2px;overflow-x:hidden;scrollbar-width:none}
 .sh-row{display:flex;gap:10px;margin:8px 0}
 .sh-opt{align-items:center;justify-content:flex-end;gap:8px}
 .sh-opt>span{margin-right:auto;font-size:14px;color:var(--text-muted)}
 .sh-chip{min-height:38px;padding:0 13px;border:1.5px solid var(--border);border-radius:99px;background:none;color:var(--text);font:500 14px var(--font-sans);white-space:nowrap;cursor:pointer}
 .sh-chip[aria-pressed="true"]{border-color:var(--text);background:var(--bg-input)}
 .sh-stage{display:flex;justify-content:center;margin:12px 0;padding:16px;border-radius:18px;background:var(--bg-input)}
-.sh-preview{display:block;max-width:100%;height:clamp(280px,calc(96dvh - 405px),440px);object-fit:contain}
+.sh-preview{display:block;max-width:100%;height:clamp(220px,calc(96dvh - 405px),440px);object-fit:contain}
 .sh-main,.sh-alt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border:0;border-radius:18px;font:600 16px var(--font-sans);cursor:pointer}
 .sh-main{width:100%;background:var(--primary);color:var(--primary-fg)}
 .sh-two{gap:12px;margin:12px 0 6px}

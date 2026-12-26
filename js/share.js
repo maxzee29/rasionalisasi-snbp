@@ -33,9 +33,11 @@ const url = () => location.origin.startsWith("http") ? location.origin + locatio
 // Kartu putih di atas latar abu: kepala, judul, tiga ringkasan, kotak utama, poin evaluasi, tautan
 function draw() {
   const H = SIZES[size][1], cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const g = cv.getContext("2d"), css = getComputedStyle(document.documentElement);
-  const main = css.getPropertyValue("--primary").trim() || "#386036";
-  const ink = "#17181a", mute = "#8a8d93", body = "#4a4d52", soft = "#f3f3f6", line = "#e6e6ea", green = "#2e7d32";
+  const g = cv.getContext("2d");
+  // warna aksen pilihan pengguna, versi tema terang supaya tetap terbaca di kartu putih
+  const main = computeAccentPalette(currentAccent, false).primary;
+  const ink = "#17181a", mute = "#8a8d93", body = "#4a4d52", soft = "#f3f3f6", line = "#e6e6ea";
+  const pale = `rgba(${hexToRgb(main).join(",")},.1)`;
   const font = (w, s) => g.font = `${w} ${s}px Rubik, sans-serif`;
   const text = (t, x, y, s, w, col, al, max) => {
     font(w, s); g.fillStyle = col; g.textAlign = al || "left";
@@ -71,9 +73,16 @@ function draw() {
   const rk = document.getElementById("bentoEligible").textContent.match(/(\d+)\s*\/\s*(\d+)/);
   const pcts = rasioData.map(p => calcPct(p)), lo = Math.min(...pcts), hi = Math.max(...pcts);
 
-  g.fillStyle = "#e7e7ec"; g.fillRect(0, 0, W, H);
+  const story = size === "story";
+  g.fillStyle = story ? main : "#e7e7ec"; g.fillRect(0, 0, W, H);
+  if (story) {  // latar berwarna dengan lambang samar
+    const shade = g.createLinearGradient(0, 0, W, H);
+    shade.addColorStop(0, "rgba(255,255,255,.10)"); shade.addColorStop(1, "rgba(0,0,0,.10)");
+    g.fillStyle = shade; g.fillRect(0, 0, W, H);
+    g.globalAlpha = .07; logo(690, -80, 520, "#fff"); logo(-150, H - 440, 500, "#fff"); g.globalAlpha = 1;
+  }
   g.translate(0, (H - 1350) / 2);  // Story: kartu yang sama, di tengah
-  g.save(); g.shadowColor = "rgba(0,0,0,.10)"; g.shadowBlur = 36; g.shadowOffsetY = 10;
+  g.save(); g.shadowColor = story ? "rgba(0,0,0,.22)" : "rgba(0,0,0,.10)"; g.shadowBlur = 36; g.shadowOffsetY = 10;
   box(47, 47, 986, 1260, 34, "#fff"); g.restore();
 
   // kepala
@@ -87,25 +96,23 @@ function draw() {
   const title = !ras ? (diff > 0 ? "Nilai rapormu terus menanjak" : diff < 0 ? "Nilai rapormu perlu dikejar" : "Ringkasan nilai rapormu")
     : lo >= 70 ? "Pilihanmu tergolong kuat" : lo >= 48 ? "Pilihanmu cukup rasional" : hi >= 48 ? "Ada pilihan yang perlu dicek" : "Pertimbangkan lagi pilihanmu";
   text(title, 95, 245, 39, 700, ink, "left", 700);
+  // urutan pilihan dinilai dari keketatan: pilihan 2 sebaiknya tidak lebih ketat
+  const tight = rasioData.length > 1 && keketatan(rasioData[1]).ratio > keketatan(rasioData[0]).ratio;
   let cx = 95;
   if (!isEdited) cx += chip("Data contoh", cx, 270, "#fff4dc", "#8a5a00", "left", true) + 10;
-  else cx += chip(isQuick ? "Nilai perkiraan" : "Nilai isian sendiri", cx, 270, "#eef7ee", green, "left", true) + 10;
+  else if (ras) cx += chip(tight ? "Cek urutan pilihan" : "Siap diskusi guru BK", cx, 270, tight ? "#fff4dc" : pale, tight ? "#8a5a00" : main, "left", true) + 10;
+  else if (have.length > 1) cx += chip(diff > 0 ? `Naik ${fmt(diff)} poin` : diff < 0 ? `Turun ${fmt(-diff)} poin` : "Nilai stabil", cx, 270, diff < 0 ? "#fdecec" : pale, diff < 0 ? "#c62828" : main, "left", true) + 10;
   const prov = (loadJSON("snbp_wizard_v1", {}) || {}).prov;
   [prof.name, prov].filter(Boolean).forEach(v => { if (cx < 620) cx += chip(v, cx, 270, soft, body) + 10; });
   tint(822, 186, 148, 148, 74); logo(836, 198, 120, main);
 
   // tiga ringkasan
   const rows = window.tkaSummary ? window.tkaSummary() : [];
-  const stats = ras ? [
-    ["Rata-rata rapor", avg, trend, diff < 0 ? "#c62828" : green],
+  if (ras) [
+    ["Rata-rata rapor", avg, trend, diff < 0 ? "#c62828" : main],
     ["Peringkat eligible", rk ? rk[1] + " / " + rk[2] : "–", rk ? "Top " + (rk[1] / rk[2] * 100).toFixed(1).replace(".", ",").replace(",0", "") + "% di sekolah" : "Belum diisi", body, rk ? 1 - (rk[1] - 1) / rk[2] : null],
     ["Skor TKA (IRT)", rasioTka, rows.length ? rows.length + " dari 5 mapel terisi" : "Dipakai dalam simulasi", mute]
-  ] : [
-    ["Rata-rata rapor", avg, trend, diff < 0 ? "#c62828" : green],
-    ["Semester terisi", have.length + " / 5", have.length === 5 ? "Sudah lengkap" : "Belum lengkap", body, have.length / 5],
-    ["Semester terbaik", have.length ? "Sem " + (sem.indexOf(Math.max(...have)) + 1) : "–", have.length ? "Rata-rata " + fmt(Math.max(...have)) : "Belum diisi", mute]
-  ];
-  stats.forEach(([l, v, s, col, bar], i) => {
+  ].forEach(([l, v, s, col, bar], i) => {
     const x = 95 + i * 303;
     box(x, 356, 284, 135, 16, soft);
     text(l, x + 20, 388, 20, 400, mute);
@@ -113,12 +120,24 @@ function draw() {
     text(s, x + 20, 461, 18, 500, col, "left", 248);
     if (bar != null) { box(x + 20, 473, 244, 7, 4, line); box(x + 20, 473, Math.max(8, 244 * bar), 7, 4, main); }
   });
+  else {
+    text(have.length === 5 ? "Rata-rata 5 semester" : `Rata-rata ${have.length} semester`, 95, 369, 24, 500, mute);
+    text(avg, 89, 496, 148, 800, main, "left", 600);
+    const best = have.length ? Math.max(...have) : 0;
+    const count = subjects.filter(s => calcSubjectAvg(s) > 0).length;
+    [["Semester terbaik", best ? `Sem ${sem.indexOf(best) + 1} · ${fmt(best)}` : "–"], ["Mapel dihitung", count + " mapel"]].forEach(([l, v], i) => {
+      const y = 387 + i * 74;
+      text(l, 985, y, 19, 400, mute, "right");
+      text(v, 985, y + 34, 28, 700, ink, "right", 300);
+    });
+  }
 
   // kotak utama
-  frame(95, 514, 890, 405, 24);
-  text(ras ? "Pilihan prodi incaran" : "Rata-rata per semester", 124, 555, 25, 700, ink);
-  text(ras ? "Peluang simulasi" : "Skala 0–100", 956, 554, 20, 400, mute, "right");
-  rule(124, 576, 832);
+  const boxY = ras ? 514 : 536;
+  frame(95, boxY, 890, 919 - boxY, 24);
+  text(ras ? "Pilihan prodi incaran" : "Perkembangan nilai", 124, boxY + 41, 25, 700, ink);
+  text(ras ? "Peluang simulasi" : "Rata-rata per semester", 956, boxY + 40, 20, 400, mute, "right");
+  rule(124, boxY + 62, 832);
   let note, warn = false;
   if (ras) {
     rasioData.slice(0, 2).forEach((p, i) => {
@@ -126,28 +145,56 @@ function draw() {
       if (i) rule(124, py, 832);
       dot(143, py + 45, 19, i ? "#e9e9ee" : main);
       text(i + 1, 143, py + 52, 20, 700, i ? ink : "#fff", "center");
-      const [bg, col] = pct >= 70 ? ["#e8f5e9", green] : pct >= 48 ? ["#fff4dc", "#8a5a00"] : ["#fdecec", "#c62828"];
+      const [bg, col] = pct >= 70 ? [pale, main] : pct >= 48 ? ["#fff4dc", "#8a5a00"] : ["#fdecec", "#c62828"];
       const lbl = pctLabel(pct).lbl, w = chip(pct + "% · " + lbl[0] + lbl.slice(1).toLowerCase(), 956, py + 25, bg, col, "right", true);
       text(dispName(p), 178, py + 44, 27, 700, ink, "left", 756 - w);
       text(p.uni || "", 178, py + 78, 21, 400, body, "left", 778);
       text(`Daya tampung ${Number(p.dt).toLocaleString("id-ID")}  ·  Peminat ${Number(p.peminat).toLocaleString("id-ID")}${x && x.src === 2 ? " (perkiraan)" : ""}`, 178, py + 110, 19, 400, mute, "left", 778);
     });
-    warn = rasioData.length > 1 && keketatan(rasioData[1]).ratio > keketatan(rasioData[0]).ratio;
+    warn = tight;
     note = warn ? "Keketatan Pilihan 2 lebih tinggi daripada Pilihan 1." : "Urutan pilihan sudah sesuai tingkat keketatan.";
   } else {
-    const low = Math.min(70, ...have.map(v => Math.floor(v / 10) * 10));
-    sem.forEach((v, i) => {
-      const x = 156 + i * 164, h = v > 0 ? Math.max(6, (v - low) / (100 - low) * 170) : 4;
-      g.globalAlpha = v > 0 && i < 4 ? .35 : 1;
-      box(x, 808 - h, 110, h, [12, 12, 0, 0], v > 0 ? main : line);
-      g.globalAlpha = 1;
-      text(v > 0 ? fmt(v) : "–", x + 55, 794 - h, 23, 700, ink, "center");
-      text("Sem " + (i + 1), x + 55, 840, 20, 500, mute, "center");
-    });
-    note = have.length ? `Tertinggi ${fmt(Math.max(...have))}  ·  Terendah ${fmt(Math.min(...have))}` : "Isi nilai rapor untuk melihat grafik.";
+    const max = Math.max(...have, 0), min = Math.min(...have, max);
+    const pad = Math.max(1.5, (max - min) * .35), low = min - pad, span = max - low || 1;
+    const top = 682, base = 838, px = i => 180 + i * 180;
+    const pts = sem.map((v, i) => v > 0 ? { x: px(i), y: base - (v - low) / span * (base - top), v, i } : null).filter(Boolean);
+    for (let i = 0; i < 5; i++) {
+      g.setLineDash([4, 8]); g.strokeStyle = line; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(px(i), 622); g.lineTo(px(i), base); g.stroke(); g.setLineDash([]);
+      text("Sem " + (i + 1), px(i), 872, 20, 500, mute, "center");
+    }
+    if (pts.length) {
+      const rgb = hexToRgb(main).join(",");
+      // titik kendali mendatar: lengkung halus tanpa melewati nilai aslinya
+      const curve = () => pts.forEach((q, k) => {
+        if (!k) return g.lineTo(q.x, q.y);
+        const a = pts[k - 1], m = (a.x + q.x) / 2;
+        g.bezierCurveTo(m, a.y, m, q.y, q.x, q.y);
+      });
+      const fill = g.createLinearGradient(0, top, 0, base);
+      fill.addColorStop(0, `rgba(${rgb},.30)`); fill.addColorStop(1, `rgba(${rgb},0)`);
+      g.beginPath(); g.moveTo(pts[0].x, base); curve(); g.lineTo(pts[pts.length - 1].x, base); g.closePath();
+      g.fillStyle = fill; g.fill();
+      g.beginPath(); g.moveTo(pts[0].x, pts[0].y); curve();
+      g.strokeStyle = main; g.lineWidth = 7; g.lineCap = "round"; g.stroke();
+      pts.forEach((q, k) => {
+        const last = k === pts.length - 1;
+        if (last) dot(q.x, q.y, 24, `rgba(${rgb},.18)`);
+        dot(q.x, q.y, 13, main);
+        if (!last) dot(q.x, q.y, 7, "#fff");
+        if (last) { box(q.x - 55, q.y - 68, 110, 38, 19, main); text(fmt(q.v), q.x, q.y - 41, 23, 700, "#fff", "center"); }
+        else text(fmt(q.v), q.x, q.y - 28, 23, 700, ink, "center");
+        if (k) {  // selisih dari semester sebelumnya
+          const d = q.v - pts[k - 1].v;
+          text((d > 0 ? "▲ " : d < 0 ? "▼ " : "") + fmt(Math.abs(d)), q.x, 900, 17, 500, d < 0 ? "#c62828" : d > 0 ? main : mute, "center");
+        }
+      });
+    } else text("Isi nilai rapor untuk melihat grafik.", 540, 740, 22, 400, mute, "center");
   }
-  if (warn) box(120, 859, 840, 44, 12, "#fdecec"); else box(120, 859, 840, 44, 12, "#eef7ee");
-  text(note, 540, 888, 20, 500, warn ? "#c62828" : green, "center", 800);
+  if (ras) {
+    box(120, 859, 840, 44, 12, warn ? "#fdecec" : pale);
+    text(note, 540, 888, 20, 500, warn ? "#c62828" : main, "center", 800);
+  }
 
   // poin utama evaluasi
   box(95, 941, 890, 196, 20, soft);
@@ -166,9 +213,9 @@ function draw() {
       `Rapor (${avg}): ${trend.toLowerCase()}.`
     ] : ["Belum ada nilai rapor yang diisi."];
   }
-  points.forEach((t, i) => { dot(131, 1014 + i * 40, 5, "#4caf50"); text(t, 150, 1022 + i * 40, 20, 400, body, "left", 806); });
+  points.forEach((t, i) => { dot(131, 1014 + i * 40, 5, main); text(t, 150, 1022 + i * 40, 20, 400, body, "left", 806); });
 
-  text("Angka peluang hanya simulasi, bukan prediksi resmi. Cek data di snpmb.id.", 95, 1170, 18, 400, mute, "left", 890);
+  text(ras ? "Angka peluang hanya simulasi, bukan prediksi resmi. Cek data di snpmb.id." : "Dihitung dari nilai rapor yang dimasukkan sendiri. Bukan dokumen resmi.", 95, 1170, 18, 400, mute, "left", 890);
   rule(95, 1190, 890);
   text("Rasionalisasi pilihan SNBP-mu gratis di", 95, 1228, 22, 400, body);
   text(url().replace(/^https?:\/\//, "").replace(/\/(index\.html)?$/, ""), 95, 1265, 24, 700, main, "left", 890);
