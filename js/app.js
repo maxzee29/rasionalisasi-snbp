@@ -1966,18 +1966,17 @@ syncDash();
     (host ? host.box : window).scrollTo({ top: 0, behavior: "smooth" });
     $("rwTitle").focus({ preventScroll: true });
   }
-  // struk keluar dari celah printer, tersendat seperti printer kasir
+  // struk keluar dari celah printer dalam satu gerakan mulus: mulai pelan, melaju, lalu melambat
   let printing;
   function printReceipt() {
     const paper = $("rrSheet");
     if (printing) printing.cancel();
     if (reducedMotion.matches || !paper.animate) return;
-    const steps = 14, frames = [{ transform: "translateY(-100%)", offset: 0 }];
-    for (let i = 1; i <= steps; i++) {
-      const transform = `translateY(${-100 + i * 100 / steps}%)`;
-      frames.push({ transform, offset: (i - .35) / steps }, { transform, offset: i / steps });
-    }
-    printing = paper.animate(frames, { duration: 3200, delay: 500, fill: "backwards" });
+    // kertas panjang diberi waktu lebih lama agar lajunya tetap nyaman diikuti mata
+    const duration = Math.min(4200, Math.max(2200, paper.offsetHeight * 2.6));
+    printing = paper.animate(
+      [{ transform: "translate3d(0,-100%,0)" }, { transform: "translate3d(0,0,0)" }],
+      { duration, delay: 350, easing: "cubic-bezier(.45,.05,.2,1)", fill: "backwards" });
   }
   function openResult() {
     const rows = subjects.filter(sub => [0, 1, 2, 3, 4].some(i => isOn(sub, i)));

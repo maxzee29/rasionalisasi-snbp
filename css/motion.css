@@ -1,0 +1,37 @@
+/* motion.css: animasi sentuh dan transisi tambahan.
+   Memakai properti translate/scale agar tidak menimpa transform yang sudah ada. */
+@media screen and (prefers-reduced-motion:no-preference){
+  /* ditekan: mengecil halus, lalu membal */
+  :is(.wz-card,.wz-radio,.wz-btn,.rapor-choice,.nav-item,.quick-bar button,.rw-sems button,.icon-btn,.menu-btn,.cp-trigger,.cp-opt,.target-pill,.tka-src button){transition:scale .35s cubic-bezier(.3,1.6,.5,1),background-color .25s,border-color .25s,color .25s,box-shadow .25s}
+  :is(.wz-card,.wz-radio,.wz-btn,.rapor-choice,.nav-item,.quick-bar button,.rw-sems button,.icon-btn,.menu-btn,.cp-trigger,.cp-opt,.target-pill,.tka-src button):active:not(:disabled){scale:.95;transition-duration:.08s}
+  .nav-item.active svg,.quick-bar button.active svg,.rw-sems button[aria-pressed="true"]{animation:mvPop .4s cubic-bezier(.3,1.6,.5,1)}
+
+  /* kartu muncul saat masuk layar */
+  .rv{opacity:0}
+  .rv.rv-in{opacity:1;animation:mvUp .55s cubic-bezier(.22,1,.36,1) var(--rv-d,0ms) backwards}
+
+  /* daftar berurutan */
+  #rwList .card,.wz-slide :is(.wz-card,.wz-radio,.wz-acc,.wz-field,.wz-target){animation:mvUp .42s cubic-bezier(.22,1,.36,1) backwards}
+  :is(#rwList .card,.wz-slide :is(.wz-card,.wz-radio,.wz-acc,.wz-field,.wz-target)):nth-of-type(2){animation-delay:45ms}
+  :is(#rwList .card,.wz-slide :is(.wz-card,.wz-radio,.wz-acc,.wz-field,.wz-target)):nth-of-type(3){animation-delay:90ms}
+  :is(#rwList .card,.wz-slide :is(.wz-card,.wz-radio,.wz-acc,.wz-field,.wz-target)):nth-of-type(4){animation-delay:135ms}
+  :is(#rwList .card,.wz-slide :is(.wz-card,.wz-radio,.wz-acc,.wz-field,.wz-target)):nth-of-type(n+5){animation-delay:180ms}
+
+  /* lembar, dropdown, dan akordeon */
+  .wz-sheet[open]{animation:mvSheet .42s cubic-bezier(.22,1,.36,1)}
+  .wz-sheet[open]::backdrop{animation:mvFade .3s ease}
+  .wz-menu:not([hidden]),details[open]>:not(summary){animation:mvDown .3s cubic-bezier(.22,1,.36,1)}
+  #rwList .rw-score{transition:scale .25s cubic-bezier(.3,1.6,.5,1),border-color .2s,opacity .25s}
+  #rwList .rw-score:focus{scale:1.06}
+}
+
+/* riak sentuhan */
+.mv-ripple{position:fixed;z-index:999;overflow:hidden;pointer-events:none}
+.mv-ripple i{position:absolute;border-radius:50%;background:currentColor;opacity:0;animation:mvRipple .6s cubic-bezier(.22,1,.36,1)}
+
+@keyframes mvUp{from{opacity:0;translate:0 18px}}
+@keyframes mvDown{from{opacity:0;translate:0 -8px}}
+@keyframes mvFade{from{opacity:0}}
+@keyframes mvSheet{from{translate:0 100%}}
+@keyframes mvPop{50%{scale:1.14}}
+@keyframes mvRipple{from{scale:0;opacity:.22}to{scale:1;opacity:0}}
