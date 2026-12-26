@@ -1590,6 +1590,56 @@ body{padding-bottom:0}
 .wz.rapor-mode>main{text-align:left;padding:16px}
 .wz-brand{margin-bottom:18px}
 .wz .rw-next{bottom:env(safe-area-inset-bottom,0px)}
+.wz>main.has-result>.wz-brand{margin-bottom:6px}
+
+/* Hasil rapor bergaya struk belanja */
+.rr-slot{position:relative;z-index:2;height:14px;border-radius:99px;background:var(--primary);box-shadow:inset 0 5px 0 rgba(0,0,0,.28),0 6px 10px -6px rgba(0,0,0,.5)}
+.rr-feed{overflow:hidden;margin:-7px 8px 12px;padding:0 4px 18px;filter:drop-shadow(0 4px 8px rgba(15,23,42,.14))}
+.card.rr-sheet{position:relative;margin:0;padding-top:20px;border:0;border-radius:0;box-shadow:none;background:var(--bg-card);-webkit-backdrop-filter:none;backdrop-filter:none}
+.card.rr-sheet::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:var(--bg-card);-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/16px 100%;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/16px 100%}
+
+/* Lembar isian TKA */
+.wz-sheet.tka[open]{max-height:92dvh}
+.wz-sheet.tka .wz-sheet-body{flex:1;min-height:0;margin-bottom:10px}
+.tq-lead{margin:0;font-size:13px;color:var(--text-muted)}
+.tq-group{margin:16px 0 8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.tq-row{margin-bottom:10px;padding:12px;border:1px solid var(--border);border-radius:16px;transition:border-color .2s,background-color .2s}
+.tq-row .wz-field{margin-bottom:10px}
+.tq-row:focus-within{border-color:var(--primary)}
+.tq-row.top{border-color:var(--primary);background:var(--primary-soft)}
+.tq-row.bad{border-color:var(--danger)}
+.tq-score{display:grid;grid-template-columns:minmax(0,1fr) 108px;align-items:center;gap:10px;font-weight:700}
+.tq-score .wz-input{padding:0 6px;text-align:center;font-size:1.15rem;font-weight:800}
+.tq-score .wz-input::placeholder{font-size:.8rem;font-weight:600}
+.tq-bar,.tq-line>i{display:block;height:6px;margin-top:10px;border-radius:99px;background:var(--border);overflow:hidden}
+.tq-bar i,.tq-line>i i{display:block;width:var(--p,0%);height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),#14b8a6)}
+.tq-bar i{transition:width .35s ease}
+.tq-row small{display:block;margin-top:6px;font-size:12px;font-weight:800;color:var(--primary)}
+.tq-row small:empty{display:none}
+.tq-row.bad small{color:var(--danger)}
+
+/* Animasi hasil TKA */
+.tq-result{overflow:hidden;text-align:center}
+.tq-ring{position:relative;width:200px;height:200px;margin:14px auto;animation:tqPop .5s cubic-bezier(.2,1.5,.4,1) both}
+.tq-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tq-ring circle{fill:none;stroke:var(--border);stroke-width:12}
+.tq-ring .tq-arc{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)}
+.tq-ring svg+div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px}
+.tq-ring b{font-size:2.3rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.tq-ring span{font-size:11px;color:var(--text-muted)}
+.tq-burst{position:absolute;left:50%;top:50%;pointer-events:none}
+.tq-burst i{position:absolute;width:7px;height:12px;margin:-6px 0 0 -3px;border-radius:2px;background:var(--primary);opacity:0;animation:tqBurst 1s ease-out var(--d) both}
+.tq-burst i:nth-child(3n){background:#f59e0b}
+.tq-burst i:nth-child(3n+1){background:#14b8a6}
+.tq-badge{display:inline-block;margin:0 0 16px;padding:8px 18px;border-radius:99px;background:var(--primary-soft);color:var(--primary);font-weight:800;animation:tqPop .5s cubic-bezier(.2,1.5,.4,1) 1.5s both}
+.tq-line{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;margin-bottom:12px;text-align:left;font-size:13px;font-weight:700;animation:tqUp .45s ease calc(.5s + var(--i) * .14s) both}
+.tq-line>i{grid-column:1/-1;margin-top:6px}
+.tq-line>i i{animation:tqFill .8s ease calc(.7s + var(--i) * .14s) both}
+@keyframes tqPop{from{opacity:0;transform:scale(.6)}}
+@keyframes tqUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes tqFill{from{width:0}}
+@keyframes tqBurst{0%{opacity:1;transform:rotate(var(--a)) translateY(-60px)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.tq-ring,.tq-badge,.tq-line,.tq-line>i i{animation:none}.tq-burst{display:none}.tq-ring .tq-arc,.tq-bar i{transition:none}}
 
 @media screen and (min-width:1024px){
   #siteMenu{display:contents}

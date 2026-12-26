@@ -432,10 +432,13 @@
     <div id="raporResult" class="no-print" hidden>
       <p class="rr-label">Rerata Rapor</p>
       <h2 class="rr-big" id="rrBig" tabindex="-1">–</h2>
-      <div class="card rr-sheet">
-        <h3>Hasil Rapor</h3>
-        <div class="rr-row rr-th"><span>Mapel</span><span>Rata</span></div>
-        <div id="rrList"></div>
+      <div class="rr-slot" aria-hidden="true"></div>
+      <div class="rr-feed">
+        <div class="card rr-sheet" id="rrSheet">
+          <h3>Hasil Rapor</h3>
+          <div class="rr-row rr-th"><span>Mapel</span><span>Rata</span></div>
+          <div id="rrList"></div>
+        </div>
       </div>
       <div class="rr-actions">
         <button type="button" class="btn" id="rrEdit">✎ Ubah Nilai</button>

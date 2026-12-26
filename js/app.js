@@ -1961,18 +1961,37 @@ syncDash();
     if (editMode) setEditMode(false);
     if (wizard.hidden && !isEdited) subjects.forEach(s => s.s = [null, null, null, null, null]);
     sem = n; renderWizard();
-    if (host) wizard.hidden = false; else only(wizard);
+    if (host) { result.hidden = true; host.box.classList.remove("has-result"); wizard.hidden = false; } else only(wizard);
     animate(wizard, "rapor-in");
     (host ? host.box : window).scrollTo({ top: 0, behavior: "smooth" });
     $("rwTitle").focus({ preventScroll: true });
   }
+  // struk keluar dari celah printer, tersendat seperti printer kasir
+  let printing;
+  function printReceipt() {
+    const paper = $("rrSheet");
+    if (printing) printing.cancel();
+    if (reducedMotion.matches || !paper.animate) return;
+    const steps = 14, frames = [{ transform: "translateY(-100%)", offset: 0 }];
+    for (let i = 1; i <= steps; i++) {
+      const transform = `translateY(${-100 + i * 100 / steps}%)`;
+      frames.push({ transform, offset: (i - .35) / steps }, { transform, offset: i / steps });
+    }
+    printing = paper.animate(frames, { duration: 3200, delay: 500, fill: "backwards" });
+  }
   function openResult() {
     const rows = subjects.filter(sub => [0, 1, 2, 3, 4].some(i => isOn(sub, i)));
-    $("rrBig").textContent = fmtOr(getOverallAverage(getSemAverages()));
+    const avg = getOverallAverage(getSemAverages());
+    $("rrBig").textContent = fmtOr(avg);
     $("rrList").innerHTML = rows.map(sub => `<div class="rr-row"><span>${sub.name}<small>${sub.s.map(v => v === null ? "–" : v).join(" ")}</small></span><span>${fmtOr(calcSubjectAvg(sub))}</span></div>`).join("");
-    redraw(); only(result); animate(result, "rapor-in");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    redraw();
+    if (host) { wizard.hidden = true; host.box.classList.add("has-result"); result.hidden = false; } else only(result);
+    animate(result, "rapor-in");
+    $("rrTable").textContent = host ? "Lanjut →" : "Lihat Tabel Lengkap";
+    (host ? host.box : window).scrollTo({ top: 0 });
     $("rrBig").focus({ preventScroll: true });
+    if (avg > 0) animateNumber($("rrBig"), 0, avg, 1400, fmtOr);
+    printReceipt();
   }
 
   $("rwSems").addEventListener("click", e => {
@@ -2014,22 +2033,25 @@ syncDash();
     if (!isEdited) subjects.forEach(s => s.s = [null, null, null, null, null]);
     host = { box, onExit, home: document.createComment("raporWizard") };
     wizard.before(host.home);
-    box.append(wizard);
+    box.append(wizard, result);
     openWizard(n);
   }
   function unembed() {
     if (!host) return;
-    const { home, onExit } = host;
+    const { home, onExit, box } = host;
+    box.classList.remove("has-result");
     host = null;
     wizard.hidden = true;
     home.replaceWith(wizard);
+    wizard.after(result);
+    result.hidden = true;
     if (!isEdited) subjects = copyDemo();
     redraw(); refresh();
     onExit();
   }
   $("rwNext").addEventListener("click", () => {
     if (sem < 4) openWizard(sem + 1);
-    else if (host) { unembed(); window.refreshAll(); }
+    else if (host) { if (isEdited && subjects.some(x => x.s.some(v => v !== null))) { window.refreshAll(); openResult(); } else { unembed(); window.refreshAll(); } }
     else if (!isEdited || !subjects.some(x => x.s.some(v => v !== null))) $("rwMsg").textContent = "Isi minimal satu nilai dulu.";
     else openResult();
   });
@@ -2039,7 +2061,7 @@ syncDash();
     leave(); redraw(); refresh();
   });
   $("rrEdit").addEventListener("click", () => openWizard(0));
-  $("rrTable").addEventListener("click", () => { redraw(); done(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  $("rrTable").addEventListener("click", () => { if (host) { unembed(); window.refreshAll(); return; } redraw(); done(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   $("raporWizardBtn").addEventListener("click", () => openWizard(0));
 
   function showIntro() {

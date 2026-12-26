@@ -90,6 +90,7 @@ const go = (step, s) => { n = step; sub = !!s; render(true); dlg.querySelector("
 const redraw = () => { const top = dlg.querySelector("main").scrollTop; render(); dlg.querySelector("main").scrollTop = top; };
 
 function openSheet(title, html, save) {
+  sheet.classList.remove("tka");
   sheet.innerHTML = `<header><h3>${title}</h3><button type="button" data-x aria-label="Tutup">×</button></header><div class="wz-sheet-body">${html}</div><p class="wz-err" role="alert"></p>${save ? '<button type="button" class="wz-btn" data-save>Simpan</button>' : ""}`;
   sheet.querySelector("[data-x]").onclick = () => sheet.close();
   if (save) sheet.querySelector("[data-save]").onclick = () => { const err = save(); if (err) sheet.querySelector(".wz-err").textContent = err; else { sheet.close(); persist(); redraw(); } };
@@ -108,23 +109,64 @@ function presSheet(i) {
     if (i == null) d.list.push(y); else d.list[i] = y;
   });
 }
+const dua = v => v.toFixed(2).replace(".", ",");
 function tkaSheet() {
   const pil = Array.from($("tkaSel3").options).filter(o => o.value).map(o => [o.value, o.label]);
   LISTS.p3 = LISTS.p4 = pil;
   const names = ["Bahasa Indonesia", "Matematika", "Bahasa Inggris"];
-  openSheet("Tes Kemampuan Akademik", [0, 1, 2, 3, 4].map(i => (i < 3 ? "" : drop("p" + i, "Mapel pilihan " + (i - 2), $("tkaSel" + i).value)) + field("wzT" + i, (i < 3 ? names[i] : "Skor mapel pilihan " + (i - 2)) + " (200–800)", $("tka" + i).value, 'inputmode="decimal" maxlength="6"')).join(""), () => {
+  const score = (i, label, aria) => `<div class="tq-score">${label}<input class="wz-input" id="wzT${i}" value="${esc($("tka" + i).value)}" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="200–800" aria-label="${aria}"></div><i class="tq-bar" aria-hidden="true"><i></i></i><small></small>`;
+  const row = i => i < 3 ? `<div class="tq-row">${score(i, `<label for="wzT${i}">${names[i]}</label>`, "Skor " + names[i])}</div>`
+    : `<div class="tq-row">${drop("p" + i, "Mapel pilihan " + (i - 2), $("tkaSel" + i).value)}${score(i, `<label for="wzT${i}">Skor</label>`, "Skor mapel pilihan " + (i - 2))}</div>`;
+  openSheet("Tes Kemampuan Akademik", `<p class="tq-lead">Skor 200–800, boleh desimal. Istimewa mulai 725.</p>
+    <h4 class="tq-group">Mapel wajib</h4>${[0, 1, 2].map(row).join("")}<h4 class="tq-group">Mapel pilihan</h4>${[3, 4].map(row).join("")}`, () => "");
+  sheet.classList.add("tka");
+  const num = i => { const t = read("wzT" + i).replace(",", "."), v = Number(t); return t && v >= 200 && v <= 800 ? v : null; };
+  const paint = () => [0, 1, 2, 3, 4].forEach(i => {
+    const box = $("wzT" + i).closest(".tq-row"), x = num(i), bad = !!read("wzT" + i) && x === null;
+    box.style.setProperty("--p", (x === null ? 0 : (x - 200) / 6) + "%");
+    box.classList.toggle("top", x >= 725);
+    box.classList.toggle("bad", bad);
+    box.querySelector("small").textContent = bad ? "Skor harus 200–800" : x >= 725 ? "★ Istimewa" : "";
+  });
+  sheet.querySelector(".wz-sheet-body").oninput = () => { sheet.querySelector(".wz-err").textContent = ""; paint(); };
+  paint();
+  sheet.querySelector("[data-save]").onclick = () => {
     const sel = i => { const o = sheet.querySelector(`[data-set="p${i}"][aria-selected="true"]`); return o ? o.dataset.val : ""; };
+    const fail = msg => { sheet.querySelector(".wz-err").textContent = msg; };
     for (let i = 0; i < 5; i++) {
-      const t = read("wzT" + i).replace(",", ".");
-      if (t && !(t >= 200 && t <= 800)) return "Skor harus 200–800.";
-      if (t && i > 2 && !sel(i)) return "Pilih mapel pilihannya dulu.";
+      if (read("wzT" + i) && num(i) === null) return fail("Skor harus 200–800.");
+      if (read("wzT" + i) && i > 2 && !sel(i)) return fail("Pilih mapel pilihannya dulu.");
     }
-    if (sel(3) && sel(3) === sel(4)) return "Mapel pilihan tidak boleh sama.";
+    if (sel(3) && sel(3) === sel(4)) return fail("Mapel pilihan tidak boleh sama.");
+    const scores = [0, 1, 2, 3, 4].map(i => ({ x: num(i), name: i < 3 ? names[i] : sel(i) })).filter(o => o.x !== null);
+    const raw = [0, 1, 2, 3, 4].map(i => read("wzT" + i));
     // tulis lewat kontrol #tkaCard supaya logika app.js yang menyimpan & menghitung
     [3, 4].forEach(i => { const e = $("tkaSel" + i); e.value = ""; e.dispatchEvent(new Event("change")); });
     [3, 4].forEach(i => { const e = $("tkaSel" + i); e.value = sel(i); e.dispatchEvent(new Event("change")); });
-    [0, 1, 2, 3, 4].forEach(i => { const e = $("tka" + i); e.value = read("wzT" + i); e.dispatchEvent(new Event("input")); });
-  });
+    raw.forEach((v, i) => { const e = $("tka" + i); e.value = v; e.dispatchEvent(new Event("input")); });
+    persist(); redraw();
+    if (scores.length) tkaResult(scores); else sheet.close();
+  };
+}
+// layar hasil: cincin terisi, angka menghitung naik, lalu rincian muncul satu per satu
+function tkaResult(scores) {
+  const avg = scores.reduce((a, o) => a + o.x, 0) / scores.length, top = avg >= 725;
+  const len = 2 * Math.PI * 70, pos = x => (x - 200) / 600;
+  const burst = Array.from({ length: 28 }, (_, i) => `<i style="--a:${i * 360 / 28}deg;--r:${110 + (i % 4) * 22}px;--d:${1500 + (i % 3) * 90}ms"></i>`).join("");
+  sheet.querySelector("h3").textContent = "Hasil TKA";
+  sheet.querySelector(".wz-err").textContent = "";
+  sheet.querySelector(".wz-sheet-body").innerHTML = `<div class="tq-result">
+    <div class="tq-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70"/><circle class="tq-arc" cx="80" cy="80" r="70" style="stroke-dasharray:${len};stroke-dashoffset:${len}"/></svg>
+      <div><b id="tqAvg">${dua(avg)}</b><span>${scores.length === 5 ? "Rata-rata 5 mapel" : `Rata-rata sementara (${scores.length} mapel)`}</span></div>${top ? `<div class="tq-burst" aria-hidden="true">${burst}</div>` : ""}</div>
+    <p class="tq-badge" role="status">${top ? "★ Istimewa!" : `${dua(725 - avg)} poin lagi ke Istimewa`}</p>
+    ${scores.map((o, i) => `<div class="tq-line" style="--i:${i};--p:${pos(o.x) * 100}%"><span>${esc(o.name)}</span><b>${dua(o.x)}</b><i aria-hidden="true"><i></i></i></div>`).join("")}</div>`;
+  sheet.querySelector(".wz-sheet-body").scrollTop = 0;
+  const btn = sheet.querySelector("[data-save]");
+  btn.textContent = "Lanjut"; btn.onclick = () => sheet.close();
+  const arc = sheet.querySelector(".tq-arc");
+  arc.getBoundingClientRect(); arc.style.strokeDashoffset = len * (1 - pos(avg));
+  animateNumber($("tqAvg"), 200, avg, 1600, dua);
+  btn.focus({ preventScroll: true });
 }
 // Isi rapor memakai tampilan "Input Nilai" yang sama dengan tab Rapor
 function raporView(i) {

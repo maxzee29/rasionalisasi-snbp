@@ -91,7 +91,7 @@
     [/nilai|rapor|mapel|semester|sertifikat|prestasi/i, "nilai"], [/target|prodi|pilihan|peluang|rasional|kampus|ptn|kuota/i, "target"],
     [/profil|sekolah|eligible|peringkat|konsul|bk/i, "orang"], [/data|ekspor|impor|cadangan|ringkasan|unduh|bagikan/i, "data"], [/checklist|syarat|dokumen/i, "cek"]];
   const decorate = () => document.querySelectorAll(".tab-panel h2, .tab-panel h3, .tab-panel h4, .tab-panel summary").forEach(h => {
-    if (h.querySelector("svg, img, h2, h3, h4") || h.previousElementSibling?.matches("svg, img") || h.closest("#extrasBox")) return;
+    if (h.classList.contains("rr-big") || h.querySelector("svg, img, h2, h3, h4") || h.previousElementSibling?.matches("svg, img") || h.closest("#extrasBox")) return;
     const text = h.textContent.trim();
     if (!text) return;
     const key = (RULES.find(([re]) => re.test(text)) || [0, "lampu"])[1];
