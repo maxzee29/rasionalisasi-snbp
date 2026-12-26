@@ -29,20 +29,40 @@
       : ["Kuota SNBP 2026 & peminat 2025 (cermin data SNPMB).", "Sebagian angka dari data lebih lama.", "Angka perkiraan, wajib dicek."][x.src];
     return `${src} Nilai rapor minimal (${x.minRapor}) adalah PERKIRAAN, bukan angka resmi.`;
   };
+  // Rumpun jurusan: urutan penting, aturan yang lebih khusus di atas
+  const RUMPUN = [
+    ["Kedokteran & Kesehatan", /kedokteran|dokter|higiene|keperawatan|farmasi|gizi|kesehatan|kebidanan|fisioterapi|radiolog/i],
+    ["Kependidikan", /pendidikan|pgsd|pgpaud|pg paud|pjkr|bimbingan|kepelatihan|keolahragaan|^pkn$/i],
+    ["Kebumian & Kelautan", /fitb|geolog|geodesi|geofisik|geomatika|geograf|meteorolog|klimatolog|oseanograf|kebumian|pertambangan|perminyakan|metalurgi|kelautan|survei|kartografi/i],
+    ["Komputer & Informasi", /informatika|komputer|sistem informasi|teknologi informasi|perangkat lunak|data|stei|kecerdasan|multimedia/i],
+    ["Pertanian, Pangan & Hayati", /pertanian|agro|pangan|ternak|peternakan|perikanan|perairan|kehutanan|hutan|tanah|hortikultura|biolog|hayati|sith|hewan|veteriner|akuakultur|proteksi tanaman|silvikultur/i],
+    ["Seni, Desain & Arsitektur", /desain|seni|arsitektur|musik|film|kriya|fsrd|sappk|perencanaan wilayah|\bpwk\b/i],
+    ["Teknik", /teknik|teknologi|rekayasa|fti|ftsl|ftmd|fttm|mekatronika|industri(?! pariwisata)|instrumentasi|otomasi|telekomunikasi|manufaktur/i],
+    ["MIPA", /matematika|fisika|kimia|statistik|aktuaria|astronomi|fmipa|mipa/i],
+    ["Ekonomi & Bisnis", /ekonomi|akuntansi|manajemen|bisnis|keuangan|perbankan|kewirausahaan|pariwisata|sbm|pajak|pemasaran|logistik/i],
+    ["Sosial, Hukum & Politik", /hukum|politik|sosiolog|sosial|komunikasi|administrasi|hubungan internasional|psikolog|antropolog|kriminolog|pemerintahan|perpustakaan|jurnalis/i],
+    ["Bahasa & Budaya", /sastra|bahasa|sejarah|filsafat|arkeolog|budaya|linguistik|etnomusik/i]
+  ];
+  const DEKAT = { "Kebumian & Kelautan": ["Teknik", "MIPA"], "Komputer & Informasi": ["Teknik", "MIPA"], "Teknik": ["Komputer & Informasi", "MIPA"], "MIPA": ["Komputer & Informasi"] };
+  const rumpun = name => (RUMPUN.find(([, re]) => re.test(name)) || [""])[0];
   const render = () => {
     const p = rasioData[rasioActiveIdx];
     logos = [];
     let html = card(dispName(p), p, calcPct(p)) + `<small style="color:var(--text-muted)">ⓘ ${E(dataLabel(p))}</small>`;
-    html += `<strong>Alternatif dengan mapel pendukung serupa</strong>`;
+    const bidang = rumpun(p.name || dispName(p));
+    html += `<strong>Alternatif ${bidang ? "rumpun " + E(bidang) : "jurusan serupa"}</strong>`;
     if (!(getAcademicCtx().overall > 0)) html += `<small>Isi nilai rapor dulu untuk melihat rekomendasi.</small>`;
+    else if (!bidang) html += `<small>Rumpun prodi ini belum dikenali, jadi belum ada rekomendasi.</small>`;
     else {
-      const list = PRODI_DB.filter(x => x.id !== p.preset && x.sup.some(s => supNames(p).includes(s)))
-        .map(x => ({ x, v: calcPct({ ...x, preset: x.id, sup: [...x.sup] }), r: x.dt / x.peminat }));
+      const list = PRODI_DB.filter(x => x.id !== p.preset && x.name !== p.name)
+        .map(x => ({ x, g: rumpun(x.name), v: calcPct({ ...x, preset: x.id, sup: [...x.sup] }), r: x.dt / x.peminat }))
+        .filter(a => a.g === bidang || (DEKAT[bidang] || []).includes(a.g));
+      const jarak = a => a.g === bidang ? 0 : 1;
       [["Pilihan aman", a => a.v >= 70, (a, b) => a.r - b.r],
        ["Pilihan seimbang", a => a.v >= 48 && a.v < 70, (a, b) => a.r - b.r],
        ["Pilihan ambisius", a => a.v < 48, (a, b) => b.v - a.v || b.r - a.r]].forEach(([label, ok, sort]) => {
-        const a = list.filter(ok).sort(sort)[0];
-        html += a ? card(`${a.x.name} · ${CAMPUS_MAP[a.x.c].short}`, { ...a.x, preset: a.x.id, short: CAMPUS_MAP[a.x.c].short, uni: CAMPUS_MAP[a.x.c].uni }, a.v, `<small style="display:block;margin-bottom:8px;color:var(--text-muted)">${svg(ICON[label])}${label}</small>`)
+        const a = list.filter(ok).sort((x, y) => jarak(x) - jarak(y) || sort(x, y))[0];
+        html += a ? card(`${a.x.name} · ${CAMPUS_MAP[a.x.c].short}`, { ...a.x, preset: a.x.id, short: CAMPUS_MAP[a.x.c].short, uni: CAMPUS_MAP[a.x.c].uni }, a.v, `<small style="display:block;margin-bottom:8px;color:var(--text-muted)">${svg(ICON[label])}${label}${jarak(a) ? " · bidang terdekat: " + E(a.g) : ""}</small>`)
           : `<small style="color:var(--text-muted)">${label}: belum ada yang cocok.</small>`;
       });
       html += `<small style="color:var(--text-muted)">Peluang adalah simulasi, bukan jaminan lolos.</small>`;
