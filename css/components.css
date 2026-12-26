@@ -1584,6 +1584,13 @@ body{padding-bottom:0}
 .toast{bottom:calc(24px + env(safe-area-inset-bottom))}
 .rw-next{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 
+/* isi rapor di dalam dialog log in */
+.wz.rapor-mode{background:var(--bg)}
+.wz.rapor-mode>header,.wz.rapor-mode>footer{display:none}
+.wz.rapor-mode>main{text-align:left;padding:16px}
+.wz-brand{margin-bottom:18px}
+.wz .rw-next{bottom:env(safe-area-inset-bottom,0px)}
+
 @media screen and (min-width:1024px){
   #siteMenu{display:contents}
   #siteMenu .bottom-nav{order:2;margin-left:auto}

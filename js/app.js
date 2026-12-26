@@ -1936,7 +1936,7 @@ syncDash();
     animate(slides[n], cls);
   }
   const wizard = $("raporWizard"), result = $("raporResult");
-  let sem = 0;
+  let sem = 0, host = null;  // host: terisi saat wizard dipinjam dialog log in
   const stash = {};  // nilai yang dimatikan toggle, agar bisa dikembalikan
   const isOn = (sub, i) => sub.mask[i] === "1" || sub.s[i] !== null;
   const setMask = (sub, i, v) => sub.mask = sub.mask.slice(0, i) + (v ? "1" : "0") + sub.mask.slice(i + 1);
@@ -1955,13 +1955,15 @@ syncDash();
       const on = isOn(sub, sem), v = sub.s[sem];
       return `<div class="card"><div><span class="rw-name">${sub.name}</span><label class="rw-switch"><input type="checkbox" data-row="${r}" ${on ? "checked" : ""} aria-label="${sub.name} masuk rapor">Masuk rapor</label>${sub.custom ? `<button type="button" class="rw-del" data-del="${r}">Hapus mapel</button>` : ""}</div><input class="rw-score" type="number" inputmode="decimal" min="0" max="100" placeholder="–" data-row="${r}" value="${v === null ? "" : v}" ${on ? "" : "disabled"} aria-label="Nilai ${sub.name} semester ${sem + 1}"></div>`;
     }).join("") + '<div class="card rw-add"><input type="text" id="rwNewName" maxlength="40" placeholder="Mapel belum ada? Tulis namanya" aria-label="Nama mata pelajaran baru"><button type="button" class="btn btn-primary" data-add>Tambah</button></div>';
-    $("rwNext").textContent = sem < 4 ? `Lanjut Semester ${sem + 2} →` : "Lihat Hasil →";
+    $("rwNext").textContent = sem < 4 ? `Lanjut Semester ${sem + 2} →` : host ? "Selesai →" : "Lihat Hasil →";
   }
   function openWizard(n) {
     if (editMode) setEditMode(false);
     if (wizard.hidden && !isEdited) subjects.forEach(s => s.s = [null, null, null, null, null]);
-    sem = n; renderWizard(); only(wizard); animate(wizard, "rapor-in");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    sem = n; renderWizard();
+    if (host) wizard.hidden = false; else only(wizard);
+    animate(wizard, "rapor-in");
+    (host ? host.box : window).scrollTo({ top: 0, behavior: "smooth" });
     $("rwTitle").focus({ preventScroll: true });
   }
   function openResult() {
@@ -2006,13 +2008,34 @@ syncDash();
     box.value = sub.s[sem] === null ? "" : sub.s[sem];
     if (isEdited) { saveSubjects(false); updateKPIs(); }
   });
+  // tampilan Input Nilai yang sama dipakai di log in: elemennya dipindah, lalu dikembalikan
+  function embed(box, n, onExit) {
+    if (editMode) setEditMode(false);
+    if (!isEdited) subjects.forEach(s => s.s = [null, null, null, null, null]);
+    host = { box, onExit, home: document.createComment("raporWizard") };
+    wizard.before(host.home);
+    box.append(wizard);
+    openWizard(n);
+  }
+  function unembed() {
+    if (!host) return;
+    const { home, onExit } = host;
+    host = null;
+    wizard.hidden = true;
+    home.replaceWith(wizard);
+    if (!isEdited) subjects = copyDemo();
+    redraw(); refresh();
+    onExit();
+  }
   $("rwNext").addEventListener("click", () => {
     if (sem < 4) openWizard(sem + 1);
+    else if (host) { unembed(); window.refreshAll(); }
     else if (!isEdited || !subjects.some(x => x.s.some(v => v !== null))) $("rwMsg").textContent = "Isi minimal satu nilai dulu.";
     else openResult();
   });
   $("rwBack").addEventListener("click", () => {
     if (sem > 0) return openWizard(sem - 1);
+    if (host) { unembed(); window.refreshAll(); return; }
     leave(); redraw(); refresh();
   });
   $("rrEdit").addEventListener("click", () => openWizard(0));
@@ -2030,7 +2053,7 @@ syncDash();
   }
   function done() { store.set(KEY, "true"); showMain(); }
   // pengguna yang sudah punya nilai tersimpan tidak perlu intro
-  function refresh() { if (isEdited && (!wizard.hidden || !result.hidden)) return; if (store.get(KEY) === "true" || isEdited) showMain(); else showIntro(); }
+  function refresh() { if (host) return; if (isEdited && (!wizard.hidden || !result.hidden)) return; if (store.get(KEY) === "true" || isEdited) showMain(); else showIntro(); }
 
   function go(el) {
     requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -2057,7 +2080,7 @@ syncDash();
   $("raporPickTka").addEventListener("click", () => { done(); go($("tkaCard")); });
   $("raporGuideBtn").addEventListener("click", () => { showIntro(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-  window.snbpRaporIntro = { refresh, done, leave };
+  window.snbpRaporIntro = { refresh, done, leave, embed, unembed };
   refresh();
 })();
 // ===== Pintasan, What-If Sem 5, perbandingan, riwayat skenario, ekspor PNG =====

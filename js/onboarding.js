@@ -126,28 +126,24 @@ function tkaSheet() {
     [0, 1, 2, 3, 4].forEach(i => { const e = $("tka" + i); e.value = read("wzT" + i); e.dispatchEvent(new Event("input")); });
   });
 }
-function raporSheet(i) {
-  const base = isEdited ? subjects : copyDemo();
-  const rows = base.map((s, j) => [s, j]).filter(r => r[0].mask[i] === "1");
-  openSheet("Nilai Semester " + (i + 1), rows.map(([s, j]) => field("wzR" + j, esc(s.name), isEdited && s.s[i] !== null ? s.s[i] : "", 'inputmode="decimal" maxlength="5"')).join("")
-    + field("wzNew", "Mapel lain yang belum ada (opsional)", "", 'maxlength="40"') + field("wzNewV", "Nilai mapel lain", "", 'inputmode="decimal" maxlength="5"'), () => {
-    const vals = rows.map(([, j]) => { const t = read("wzR" + j).replace(",", "."); return t === "" ? null : Number(t); });
-    if (vals.some(v => v !== null && !(v >= 0 && v <= 100))) return "Nilai harus angka 0 sampai 100.";
-    const name = read("wzNew"), t = read("wzNewV").replace(",", "."), nv = Number(t);
-    if ((name || t) && !(name && t && nv >= 0 && nv <= 100)) return "Isi nama mapel lain beserta nilainya (0 sampai 100).";
-    if (name && base.some(s => s.name.toLowerCase() === cleanName(name).toLowerCase())) return "Mata pelajaran itu sudah ada.";
-    if (!isEdited && !name && vals.every(v => v === null)) return "Isi minimal satu nilai.";
-    if (!isEdited) { subjects = copyDemo(); subjects.forEach(s => s.s = [null, null, null, null, null]); }
-    rows.forEach(([, j], k) => subjects[j].s[i] = vals[k]);
-    if (name) { const err = addSubject(name); if (err) return err; subjects[subjects.length - 1].s[i] = nv; }
-    saveSubjects(false); updateKPIs(); renderTable(); renderCharts(); window.refreshAll();
+// Isi rapor memakai tampilan "Input Nilai" yang sama dengan tab Rapor
+function raporView(i) {
+  const main = dlg.querySelector("main"), top = main.scrollTop;
+  const brand = $("brandLink").cloneNode(true);
+  brand.removeAttribute("id"); brand.removeAttribute("href");
+  const head = document.createElement("div");
+  head.className = "wz-brand"; head.append(brand);
+  main.replaceChildren(head);
+  main.classList.remove("wz-slide");
+  dlg.classList.add("rapor-mode");
+  window.snbpRaporIntro.embed(main, i, () => {
+    dlg.classList.remove("rapor-mode");
+    render(true);
+    dlg.querySelector("main").scrollTop = top;
   });
 }
-function pickSemester() {
-  openSheet("Pilih Semester", [0, 1, 2, 3, 4].map(i => `<button type="button" class="cp-opt" data-s="${i}">Semester ${i + 1}${filled(i) ? " ✓" : ""}</button>`).join(""));
-  sheet.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { sheet.close(); raporSheet(+b.dataset.s); });
-}
 function close(finished) {
+  window.snbpRaporIntro.unembed();
   persist(); store.set(DONE, "true"); store.set("snbp_onboarded_v1", "true");
   const p = { name: d.name, school: d.school };
   if (d.akred) p.akred = d.akred === "-" ? "" : d.akred;
@@ -184,11 +180,12 @@ dlg.addEventListener("click", e => {
   else if (a === "pres") presSheet(i);
   else if (a === "del") { d.list.splice(i, 1); persist(); redraw(); }
   else if (a === "tka") tkaSheet();
-  else if (a === "rapor") { if (i === null) pickSemester(); else raporSheet(i); }
+  else if (a === "rapor") raporView(i === null ? 0 : i);
 });
 dlg.addEventListener("change", e => { const k = e.target.dataset.radio; if (k) { d[k] = e.target.value; persist(); if (k === "jenis") redraw(); else dlg.querySelector('[data-act="next"]').disabled = !ready(); } });
 dlg.addEventListener("input", e => { if (e.target.id === "wzName") d.name = e.target.value.trim(); if (e.target.id === "wzSchool") d.school = e.target.value.trim(); });
-dlg.addEventListener("cancel", e => { e.preventDefault(); close(false); });
+// Escape di tampilan rapor kembali ke langkah Input Nilai, bukan menutup log in
+dlg.addEventListener("cancel", e => { e.preventDefault(); if (dlg.classList.contains("rapor-mode")) window.snbpRaporIntro.unembed(); else close(false); });
 
 $("profRedo").addEventListener("click", () => { $("profileDlg").close(); open(); });
 if (store.get(DONE) !== "true" && store.get("snbp_onboarded_v1") !== "true") open();
