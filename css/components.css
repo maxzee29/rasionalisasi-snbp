@@ -1742,13 +1742,26 @@ body{padding-bottom:0}
 .pd-pick b{font-size:14px}
 .pd-rank{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--primary-soft);font-size:13px}
 /* bagikan hasil */
-.sh .wz-btn{min-height:50px;width:100%}
-.sh-row{display:flex;gap:10px;margin:10px 0}
-.sh-chip{flex:1;min-height:44px;border:1.5px solid var(--border);border-radius:99px;background:none;color:var(--text);font:600 14px var(--font-sans);cursor:pointer}
-.sh-chip[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
-.sh-preview{display:block;max-width:100%;max-height:42dvh;margin:4px auto 12px;border-radius:var(--radius-md)}
-.sh-wa{display:block;margin:0 auto;min-height:44px;border:0;background:none;color:var(--primary);font:700 14px var(--font-sans);cursor:pointer}
-.sh-msg{min-height:20px;text-align:center;font-size:13px;color:var(--text-muted)}
+.wz-sheet.sh[open]{max-height:96dvh;padding:8px 20px calc(10px + env(safe-area-inset-bottom,0px))}
+.sh-head{position:relative;flex:none;display:flex;justify-content:center;align-items:center;min-height:60px;padding:10px 40px 0;touch-action:none}
+.sh-grip{position:absolute;top:2px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:99px;background:var(--border)}
+.sh-head h3{margin:0;font-size:17px;text-align:center;outline:none}
+.sh-head button{position:absolute;right:-8px;top:13px;width:44px;height:44px;border:0;background:none;color:var(--text);font-size:30px;font-weight:300;cursor:pointer}
+.sh .wz-sheet-body{flex:1;min-height:0;padding:0}
+.sh-row{display:flex;gap:10px;margin:8px 0}
+.sh-opt{align-items:center;justify-content:flex-end;gap:8px}
+.sh-opt>span{margin-right:auto;font-size:14px;color:var(--text-muted)}
+.sh-chip{min-height:38px;padding:0 13px;border:1.5px solid var(--border);border-radius:99px;background:none;color:var(--text);font:500 14px var(--font-sans);white-space:nowrap;cursor:pointer}
+.sh-chip[aria-pressed="true"]{border-color:var(--text);background:var(--bg-input)}
+.sh-stage{display:flex;justify-content:center;margin:12px 0;padding:16px;border-radius:18px;background:var(--bg-input)}
+.sh-preview{display:block;max-width:100%;height:clamp(280px,calc(96dvh - 405px),440px);object-fit:contain}
+.sh-main,.sh-alt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border:0;border-radius:18px;font:600 16px var(--font-sans);cursor:pointer}
+.sh-main{width:100%;background:var(--primary);color:var(--primary-fg)}
+.sh-two{gap:12px;margin:12px 0 6px}
+.sh-alt{flex:1;background:var(--bg-input);color:var(--text)}
+.sh-wa{display:flex;align-items:center;gap:8px;margin:0 auto;min-height:44px;border:0;background:none;color:var(--primary);font:600 15px var(--font-sans);cursor:pointer}
+.sh svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sh-msg{margin:0;text-align:center;font-size:13px;color:var(--text-muted)}
 
 /* ikon & tata letak ringkasan, cadangan, footer */
 #shareBtn::before,#sumPrintBtn::before,#sumCopyBtn::before,#pngBtn::before,#expBtn::before,#impBtn::before,#exportCard .card-title::before,#summaryCard .mini-note::before{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}

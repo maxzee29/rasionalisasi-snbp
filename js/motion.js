@@ -3,7 +3,7 @@
 "use strict";
 if (reducedMotion.matches) return;
 
-const PRESS = ".btn,.wz-btn,.wz-card,.wz-radio,.rapor-choice,.nav-item,.quick-bar button,.rw-sems button,.icon-btn,.menu-btn,.cp-trigger,.cp-opt,.target-pill,.tka-src button";
+const PRESS = ".btn,.wz-btn,.wz-card,.wz-radio,.rapor-choice,.nav-item,.quick-bar button,.rw-sems button,.icon-btn,.menu-btn,.cp-trigger,.cp-opt,.target-pill,.tka-src button,.sh-chip,.sh-main,.sh-alt,.sh-wa";
 document.addEventListener("pointerdown", e => {
   const el = e.target.closest(PRESS);
   if (!el || el.disabled || e.button > 0) return;
